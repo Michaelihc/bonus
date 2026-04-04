@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<!-- saved from url=(0027)https://malus.sh/blog.html# -->
+<html lang="en" data-darkreader-mode="dynamic" data-darkreader-scheme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style class="darkreader darkreader--fallback" media="screen"></style><style class="darkreader darkreader--user-agent" media="screen">@layer {
+html {
+    background-color: var(--darkreader-background-ffffff, #181a1b) !important;
+}
+html {
+    color-scheme: dark !important;
+}
+iframe {
+    color-scheme: dark !important;
+}
+html, body {
+    background-color: var(--darkreader-background-ffffff, #181a1b);
+}
+html, body {
+    border-color: var(--darkreader-border-4c4c4c, #736b5e);
+    color: var(--darkreader-text-000000, #e8e6e3);
+}
+a {
+    color: var(--darkreader-text-0040ff, #3d96ff);
+}
+table {
+    border-color: var(--darkreader-border-808080, #545b5e);
+}
+mark {
+    color: var(--darkreader-text-000000, #e8e6e3);
+}
+::placeholder {
+    color: var(--darkreader-text-a9a9a9, #b2aba1);
+}
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    background-color: var(--darkreader-background-faffbd, #444800) !important;
+    color: var(--darkreader-text-000000, #e8e6e3) !important;
+}
+::selection {
+    background-color: var(--darkreader-background-0060d4, #0051b2) !important;
+    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
+}
+::-moz-selection {
+    background-color: var(--darkreader-background-0060d4, #0051b2) !important;
+    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
+}
+}</style><style class="darkreader darkreader--text" media="screen"></style><style class="darkreader darkreader--invert" media="screen">.jfk-bubble.gtx-bubble, .captcheck_answer_label > input + img, span#closed_text > img[src^="https://www.gstatic.com/images/branding/googlelogo"], span[data-href^="https://www.hcaptcha.com/"] > #icon, img.Wirisformula, a[data-testid="headerMediumLogo"]>svg, .d2l-navigation-link-image-container, .d2l-iframe-loading-container {
+    filter: invert(100%) hue-rotate(180deg) contrast(90%) !important;
+}</style><style class="darkreader darkreader--inline" media="screen">[data-darkreader-inline-bgcolor] {
+  background-color: var(--darkreader-inline-bgcolor) !important;
+}
+[data-darkreader-inline-bgimage] {
+  background-image: var(--darkreader-inline-bgimage) !important;
+}
+[data-darkreader-inline-border] {
+  border-color: var(--darkreader-inline-border) !important;
+}
+[data-darkreader-inline-border-bottom] {
+  border-bottom-color: var(--darkreader-inline-border-bottom) !important;
+}
+[data-darkreader-inline-border-left] {
+  border-left-color: var(--darkreader-inline-border-left) !important;
+}
+[data-darkreader-inline-border-right] {
+  border-right-color: var(--darkreader-inline-border-right) !important;
+}
+[data-darkreader-inline-border-top] {
+  border-top-color: var(--darkreader-inline-border-top) !important;
+}
+[data-darkreader-inline-boxshadow] {
+  box-shadow: var(--darkreader-inline-boxshadow) !important;
+}
+[data-darkreader-inline-color] {
+  color: var(--darkreader-inline-color) !important;
+}
+[data-darkreader-inline-fill] {
+  fill: var(--darkreader-inline-fill) !important;
+}
+[data-darkreader-inline-stroke] {
+  stroke: var(--darkreader-inline-stroke) !important;
+}
+[data-darkreader-inline-outline] {
+  outline-color: var(--darkreader-inline-outline) !important;
+}
+[data-darkreader-inline-stopcolor] {
+  stop-color: var(--darkreader-inline-stopcolor) !important;
+}
+[data-darkreader-inline-bg] {
+  background: var(--darkreader-inline-bg) !important;
+}
+[data-darkreader-inline-border-short] {
+  border: var(--darkreader-inline-border-short) !important;
+}
+[data-darkreader-inline-border-bottom-short] {
+  border-bottom: var(--darkreader-inline-border-bottom-short) !important;
+}
+[data-darkreader-inline-border-left-short] {
+  border-left: var(--darkreader-inline-border-left-short) !important;
+}
+[data-darkreader-inline-border-right-short] {
+  border-right: var(--darkreader-inline-border-right-short) !important;
+}
+[data-darkreader-inline-border-top-short] {
+  border-top: var(--darkreader-inline-border-top-short) !important;
+}
+[data-darkreader-inline-invert] {
+    filter: invert(100%) hue-rotate(180deg);
+}</style><style class="darkreader darkreader--variables" media="screen">:root {
+   --darkreader-neutral-background: var(--darkreader-background-ffffff, #181a1b);
+   --darkreader-neutral-text: var(--darkreader-text-000000, #e8e6e3);
+   --darkreader-selection-background: var(--darkreader-background-0060d4, #0051b2);
+   --darkreader-selection-text: var(--darkreader-text-ffffff, #e8e6e3);
+}</style><style class="darkreader darkreader--root-vars" media="screen"></style>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALUS - Thank You for Your Service: On the Obsolescence of Open Source</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./MALUS - Thank You for Your Service_ On the Obsolescence of Open Source_files/css2" rel="stylesheet">
+    <link rel="stylesheet" href="./MALUS - Thank You for Your Service_ On the Obsolescence of Open Source_files/styles.css"><style class="darkreader darkreader--sync" media="screen"></style>
+    <style>
+        .blog-hero {
+            margin-top: 60px;
+            padding: 5rem 2rem 3rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8F8F8 100%);
+            border-bottom: 1px solid var(--neutral-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(196, 30, 58, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(26, 26, 26, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .blog-hero-content {
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .blog-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dark);
+            padding: 0.3rem 0.6rem;
+            border-radius: 1px;
+            font-size: 0.55rem;
+            color: var(--accent-red);
+            margin-bottom: 1.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-tight);
+            clip-path: polygon(
+                4px 0, calc(100% - 4px) 0,
+                100% 4px, 100% calc(100% - 4px),
+                calc(100% - 4px) 100%, 4px 100%,
+                0 calc(100% - 4px), 0 4px
+            );
+        }
+
+        .blog-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--primary-black);
+            margin-bottom: 0.75rem;
+        }
+
+        .blog-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--neutral-gray);
+            flex-wrap: wrap;
+        }
+
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .author-initial {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-black);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 2px;
+        }
+
+        .author-details strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .author-details span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .blog-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .blog-read-time {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+        }
+
+        .blog-body {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 3rem 2rem 4rem;
+            background: rgba(255, 255, 255, 0.92);
+            position: relative;
+        }
+
+        .blog-body p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-black);
+            margin: 3rem 0 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .blog-body h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--neutral-gray);
+        }
+
+        .blog-body blockquote {
+            margin: 2rem 0;
+            padding: 1.5rem 1.5rem 1.5rem 2rem;
+            background: var(--bg-inset);
+            border-left: 3px solid var(--accent-red);
+            border-radius: 0 4px 4px 0;
+            font-style: italic;
+        }
+
+        .blog-body blockquote p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        .blog-body blockquote p + p {
+            margin-top: 1rem;
+        }
+
+        .blog-body strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .blog-body em {
+            font-style: italic;
+        }
+
+        /* ═══ CANVAS NETWORK ═══ */
+        #networkCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.18;
+        }
+
+        /* ═══ PROGRESS BAR ═══ */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent-red);
+            z-index: 201;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* ═══ CHAPTER NAV ═══ */
+        #chapterNav {
+            position: fixed;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .chapter-dot {
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--neutral-gray);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .chapter-dot:hover,
+        .chapter-dot.active {
+            background: var(--accent-red);
+            transform: scale(1.6);
+        }
+        .chapter-dot::after {
+            content: attr(data-title);
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.5rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .chapter-dot:hover::after {
+            opacity: 1;
+        }
+
+        /* ═══ SCROLL REVEAL ═══ */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══ THANK YOU SEQUENCE ═══ */
+        .thank-you-line {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .thank-you-line.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .thank-you-stop {
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .thank-you-stop.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ═══ SECTION BREAKS ═══ */
+        .section-break {
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            background: transparent;
+            min-height: 28vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .section-break.revealed {
+            opacity: 1;
+        }
+        .section-break-inner {
+            background: rgba(255, 255, 255, 0.78);
+            padding: 2rem 3rem;
+            border-radius: 4px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(232, 232, 232, 0.5);
+        }
+        .section-break-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(196, 30, 58, 0.18);
+            line-height: 1;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+        .section-break-rule {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+            margin: 0 auto 0.75rem;
+        }
+        .section-break-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .blog-body ul, .blog-body ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .blog-body li {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .pullquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 1.5;
+            color: var(--primary-black) !important;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin: 2.5rem 0 !important;
+            border-top: 2px solid var(--accent-red);
+            border-bottom: 2px solid var(--accent-red);
+            font-style: italic;
+            opacity: 0;
+            transform: scale(0.97);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.6s ease;
+        }
+        .pullquote.spotlight {
+            opacity: 1;
+            transform: scale(1.02);
+            box-shadow: 0 0 60px rgba(196, 30, 58, 0.06);
+        }
+
+        /* ═══ WORD REVEAL ═══ */
+        .word-reveal .word-span {
+            opacity: 0;
+            transform: translateY(6px);
+            display: inline-block;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            margin-right: 0.25em;
+        }
+        .word-reveal .word-span.word-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .word-reveal.revealed .word-span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blog-cta {
+            background: var(--light-gray);
+            border: 1px solid var(--neutral-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .blog-cta h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-black);
+            margin-bottom: 0.75rem;
+            border: none;
+            padding: 0;
+            text-transform: none;
+            letter-spacing: -0.02em;
+        }
+
+        .blog-cta p {
+            font-size: 0.9rem !important;
+            margin-bottom: 1.25rem !important;
+        }
+
+        .blog-footer-note {
+            font-size: 0.8rem !important;
+            color: var(--text-muted) !important;
+            font-style: italic;
+            margin-top: 3rem !important;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--neutral-gray);
+        }
+
+        .blog-footnotes {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--neutral-gray);
+        }
+
+        .blog-footnotes p {
+            font-size: 0.8rem !important;
+            color: var(--text-muted) !important;
+            line-height: 1.6 !important;
+            margin-bottom: 0.5rem !important;
+        }
+
+        .blog-diagram {
+            margin: 2.5rem 0;
+            background: var(--bg-panel);
+            border: 1px solid var(--neutral-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .blog-diagram .diagram-header {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.5rem;
+            color: var(--text-muted);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 0.6rem 1rem;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-dark);
+            font-weight: 500;
+        }
+
+        .blog-diagram .diagram-content {
+            padding: 1.5rem;
+        }
+
+        /* Figure 1: Hero emblem */
+        .emblem-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .emblem-container .emblem-tagline {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .emblem-container .emblem-rule {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+            margin: 0.75rem 0;
+        }
+
+        .emblem-container .emblem-sub {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        /* Figure 2: Cleanroom comparison */
+        .cleanroom-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .cleanroom-panel {
+            background: var(--bg-inset);
+            border: 1px solid var(--border-dark);
+            border-radius: 4px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .cleanroom-panel.panel-old {
+            border-color: var(--border-dark);
+        }
+
+        .cleanroom-panel.panel-new {
+            border-color: var(--accent-red);
+            background: rgba(196, 30, 58, 0.02);
+        }
+
+        .cleanroom-panel .panel-era {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cleanroom-panel.panel-new .panel-era {
+            color: var(--accent-red);
+        }
+
+        .cleanroom-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .cr-step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            width: 100%;
+            justify-content: center;
+        }
+
+        .cr-step .cr-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dark);
+        }
+        .cr-step {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .cr-step.cr-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .cr-arrow {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .cr-arrow.cr-visible {
+            opacity: 1;
+        }
+        .cr-duration {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .cr-duration.cr-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .panel-new .cr-step .cr-icon {
+            border-color: rgba(196, 30, 58, 0.25);
+            background: rgba(196, 30, 58, 0.05);
+        }
+
+        .cr-arrow {
+            color: var(--text-muted);
+            font-size: 0.65rem;
+        }
+
+        .cr-duration {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .panel-old .cr-duration {
+            color: var(--text-secondary);
+        }
+
+        .panel-new .cr-duration {
+            color: var(--accent-red);
+        }
+
+        .cr-duration small {
+            display: block;
+            font-size: 0.5rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        /* ═══ VERTICAL TIMELINE ═══ */
+        .v-timeline {
+            position: relative;
+            margin: 2.5rem 0;
+            padding: 1rem 0;
+        }
+        .v-tl-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--neutral-gray) 8%, var(--neutral-gray) 92%, transparent);
+            transform: translateX(-50%);
+        }
+        .v-tl-event {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 2rem);
+            position: relative;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .v-tl-event--right {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 2rem);
+            transform: translateX(30px);
+        }
+        .v-tl-event.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .v-tl-dot {
+            position: absolute;
+            left: 50%;
+            top: 1rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            border: 3px solid var(--bg-base);
+            box-shadow: 0 0 0 2px var(--accent-red);
+            transform: translateX(-50%);
+            z-index: 2;
+            transition: box-shadow 0.6s ease;
+        }
+        .v-tl-event.revealed .v-tl-dot {
+            box-shadow: 0 0 0 2px var(--accent-red), 0 0 12px rgba(196, 30, 58, 0.3);
+        }
+        .v-tl-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--neutral-gray);
+            border-radius: 8px;
+            padding: 1.25rem 1.25rem 1rem;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        .v-tl-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: rgba(196, 30, 58, 0.06);
+            position: absolute;
+            top: -0.25rem;
+            right: 0.75rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .v-tl-event--right .v-tl-year {
+            left: 0.75rem;
+            right: auto;
+        }
+        .v-tl-card h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+            position: relative;
+        }
+        .v-tl-card p {
+            font-size: 0.8rem !important;
+            line-height: 1.5 !important;
+            color: var(--text-secondary) !important;
+            margin-bottom: 0 !important;
+            position: relative;
+        }
+        .v-tl-tag {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.45rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .v-tl-tag.tag-vuln {
+            background: rgba(196, 30, 58, 0.08);
+            color: var(--accent-red);
+            border: 1px solid rgba(196, 30, 58, 0.2);
+        }
+        .v-tl-tag.tag-sabotage {
+            background: rgba(139, 111, 58, 0.08);
+            color: var(--amber-primary);
+            border: 1px solid rgba(139, 111, 58, 0.2);
+        }
+        .v-tl-tag.tag-worm {
+            background: rgba(26, 26, 26, 0.06);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-dark);
+        }
+
+        /* Figure 4: Cost bars */
+        .cost-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .cost-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 60px;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .cost-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .cost-bar-track {
+            height: 20px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border-dark);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .cost-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, rgba(196, 30, 58, 0.15), rgba(196, 30, 58, 0.3));
+            border-right: 2px solid var(--accent-red);
+            width: 0;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cost-bar-fill.fill-green {
+            background: linear-gradient(90deg, rgba(74, 124, 74, 0.15), rgba(74, 124, 74, 0.3));
+            border-right-color: var(--pass-primary);
+        }
+        .cost-row {
+            opacity: 0;
+            transform: translateX(-12px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .cost-row.cost-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .cost-total {
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 0.5s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .cost-total.cost-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .cost-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .cost-total {
+            display: grid;
+            grid-template-columns: 120px 1fr 60px;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 2px solid var(--border-dark);
+        }
+
+        .cost-total .cost-label {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .cost-total .cost-value {
+            color: var(--accent-red);
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .cost-vs {
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--border-dark);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .cost-vs.cost-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cost-vs .vs-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.5rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.25rem;
+        }
+
+        .cost-vs .vs-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--pass-primary);
+        }
+
+        .cost-vs .vs-note {
+            font-size: 0.5rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+            font-style: italic;
+        }
+
+        /* Figure 5: Pipeline flow */
+        .pipeline-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            flex-wrap: wrap;
+        }
+
+        .pipe-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.75rem 0.5rem;
+            min-width: 80px;
+            opacity: 0.25;
+            filter: grayscale(1);
+            transform: scale(0.92);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pipe-stage.pipe-active {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.06);
+        }
+
+        .pipe-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: var(--bg-inset);
+            border: 1px solid var(--border-dark);
+        }
+
+        .pipe-stage.stage-input .pipe-icon-box {
+            border-color: var(--border-dark);
+        }
+
+        .pipe-stage.stage-process .pipe-icon-box {
+            border-color: rgba(196, 30, 58, 0.3);
+            background: rgba(196, 30, 58, 0.04);
+        }
+
+        .pipe-stage.stage-wall .pipe-icon-box {
+            background: var(--accent-red);
+            border-color: var(--red-dark);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .pipe-stage.stage-output .pipe-icon-box {
+            border-color: var(--pass-border);
+            background: rgba(74, 124, 74, 0.05);
+        }
+
+        .pipe-stage-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.45rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .pipe-arrow {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            opacity: 0.2;
+            transition: opacity 0.4s ease, color 0.4s ease;
+        }
+        .pipe-arrow.pipe-active {
+            opacity: 1;
+            color: var(--accent-red);
+        }
+
+        @media (max-width: 768px) {
+            .cleanroom-compare {
+                grid-template-columns: 1fr;
+            }
+            .cost-row, .cost-total {
+                grid-template-columns: 80px 1fr 50px;
+            }
+            .cost-label { font-size: 0.5rem; }
+            .pipeline-flow { gap: 0.15rem; }
+            .pipe-stage { min-width: 60px; padding: 0.5rem 0.25rem; }
+            .pipe-icon-box { width: 32px; height: 32px; font-size: 0.8rem; }
+
+            #chapterNav { display: none; }
+            #networkCanvas { display: none; }
+
+            .v-tl-event {
+                padding-right: 0;
+                padding-left: 2.5rem;
+                justify-content: flex-start;
+                transform: translateY(20px);
+            }
+            .v-tl-event--right {
+                padding-left: 2.5rem;
+                transform: translateY(20px);
+            }
+            .v-tl-event.revealed {
+                transform: translateY(0);
+            }
+            .v-tl-line {
+                left: 8px;
+                transform: none;
+            }
+            .v-tl-dot {
+                left: 8px;
+                transform: translateX(-50%);
+            }
+            .v-tl-card {
+                max-width: none;
+            }
+
+            .section-break {
+                padding: 2.5rem 1.5rem;
+                min-height: auto;
+            }
+            .section-break-number {
+                font-size: 2rem;
+            }
+            .section-break-inner {
+                padding: 1.5rem 2rem;
+            }
+
+            .blog-hero {
+                padding: 3rem 1.5rem 2rem;
+            }
+            .blog-body {
+                padding: 2rem 1.5rem 3rem;
+                background: none;
+            }
+            .blog-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            .blog-body h2 {
+                font-size: 1.3rem;
+            }
+            .pullquote {
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-reveal,
+            .thank-you-line,
+            .thank-you-stop,
+            .section-break,
+            .v-tl-event,
+            .cr-step,
+            .cr-arrow,
+            .cr-duration,
+            .cost-row,
+            .cost-total,
+            .cost-vs,
+            .pipe-stage,
+            .pipe-arrow,
+            .pullquote,
+            .word-reveal .word-span {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                transition: none !important;
+            }
+            .cost-bar-fill {
+                transition: none !important;
+            }
+            #networkCanvas {
+                display: none;
+            }
+        }
+    </style><style class="darkreader darkreader--sync" media="screen"></style>
+<meta name="darkreader" content="8f9d3c399154415babded631e67fe6a3"><style class="darkreader darkreader--override" media="screen">.vimvixen-hint {
+    background-color: var(--darkreader-background-ffd76e, #846000) !important;
+    border-color: var(--darkreader-background-c59d00, #aa8700) !important;
+    color: var(--darkreader-text-302505, #d7d4cf) !important;
+}
+#vimvixen-console-frame {
+    color-scheme: light !important;
+}
+::placeholder {
+    opacity: 0.5 !important;
+}
+#edge-translate-panel-body,
+.MuiTypography-body1,
+.nfe-quote-text {
+    color: var(--darkreader-neutral-text) !important;
+}
+gr-main-header {
+    background-color: var(--darkreader-background-add8e6, #1b4958) !important;
+}
+.tou-z65h9k,
+.tou-mignzq,
+.tou-1b6i2ox,
+.tou-lnqlqk {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.tou-75mvi {
+    background-color: var(--darkreader-background-cfecf5, #0f3946) !important;
+}
+.tou-ta9e87,
+.tou-1w3fhi0,
+.tou-1b8t2us,
+.tou-py7lfi,
+.tou-1lpmd9d,
+.tou-1frrtv8,
+.tou-17ezmgn {
+    background-color: var(--darkreader-background-f5f5f5, #1e2021) !important;
+}
+.tou-uknfeu {
+    background-color: var(--darkreader-background-faedda, #432b09) !important;
+}
+.tou-6i3zyv {
+    background-color: var(--darkreader-background-85c3d8, #245c6f) !important;
+}
+div.mermaid-viewer-control-panel .btn {
+    background-color: var(--darkreader-neutral-background);
+    fill: var(--darkreader-neutral-text);
+}
+svg g rect.er {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.entityBox {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.attributeBoxOdd {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.attributeBoxEven {
+    fill: var(--darkreader-selection-background);
+    fill-opacity: 0.8 !important;
+}
+svg rect.er.relationshipLabelBox {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g g.nodes rect,
+svg g g.nodes polygon {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.task {
+    fill: var(--darkreader-selection-background) !important;
+}
+svg line.messageLine0,
+svg line.messageLine1 {
+    stroke: var(--darkreader-neutral-text) !important;
+}
+div.mermaid .actor {
+    fill: var(--darkreader-neutral-background) !important;
+}
+mitid-authenticators-code-app > .code-app-container {
+    background-color: white !important;
+    padding-top: 1rem;
+}
+iframe#unpaywall[src$="unpaywall.html"] {
+    color-scheme: light !important;
+}
+select {
+    --darkreader-bg--form-control-background-color: rgba(22, 22, 22, 0) !important;
+}
+body#tumblr {
+    --darkreader-bg--secondary-accent: 31, 32, 34 !important;
+    --darkreader-bg--white: 23, 23, 23 !important;
+    --darkreader-text--black: 228, 224, 218 !important;
+}
+:host {
+    --d2l-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-button-icon-background-color-hover: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-color-ferrite: var(--darkreader-neutral-text) !important;
+    --d2l-color-sylvite: var(--darkreader-bg--d2l-color-sylvite) !important;
+    --d2l-dropdown-background-color: var(--darkreader-neutral-background) !important;
+    --d2l-dropdown-border-color: var(--darkreader-border--d2l-color-mica) !important;
+    --d2l-input-backgroud-color: var(--darkreader-neutral-background) !important;
+    --d2l-menu-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-tooltip-background-color: var(--darkreader-neutral-background) !important;
+    --d2l-tooltip-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+:host([_floating]) .d2l-floating-buttons-container {
+    background-color: var(--darkreader-neutral-background) !important;
+    border-top-color: var(--darkreader-border--d2l-color-mica) !important;
+    opacity: 0.88 !important;
+}
+d2l-card {
+    background: var(--darkreader-neutral-background) !important;
+    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
+}
+d2l-dropdown-content > div,
+d2l-menu-item {
+    background-color: var(--darkreader-neutral-background) !important;
+    border-radius: 10px !important;
+}
+d2l-empty-state-simple {
+    border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-button-filter > ul > li > a.vui-button {
+    border-color: var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-label-text:has(.d2l-button-subtle-content):hover,
+.d2l-label-text:has(.d2l-button-subtle-content):focus,
+.d2l-label-text:has(.d2l-button-subtle-content):active {
+    background-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-navigation-centerer {
+    color: inherit !important;
+}
+.d2l-tabs-layout {
+    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
+}
+.d2l-input,
+.d2l-calendar-date,
+.d2l-htmleditor-container {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.d2l-collapsible-panel {
+    border: 1px solid var(--darkreader-border--d2l-color-mica) !important;
+    border-radius: 0.4rem !important;
+}
+.d2l-collapsible-panel-divider {
+    border-bottom: 1px solid var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-w2d-flex {
+    border-bottom: 2px solid var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-collapsible-panel scrolled,
+.d2l-collapsible-panel-header,
+.d2l-w2d-collection-fixed {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.d2l-loading-spinner-bg {
+    fill: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-loading-spinner-bg-stroke {
+    stroke: var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-loading-spinner-wrapper svg path,
+.d2l-loading-spinner-wrapper svg circle {
+    fill: var(--darkreader-neutral-background) !important;
+}
+.d2l-twopanelselector-side.d2l-twopanelselector-side-sep {
+    background: var(--darkreader-bg--d2l-color-mica) !important;
+}
+.d2l-le-TreeAccordionItem-anchor::before {
+    background: var(--darkreader-bg--d2l-color-corundum) !important;
+}</style></head>
+<body>
+    <div class="bg-texture"></div>
+    <canvas id="networkCanvas" width="1302" height="752"></canvas>
+    <div id="progressBar" style="width: 59.6443%;"></div>
+    <nav id="chapterNav">
+        <a class="chapter-dot" href="https://malus.sh/blog.html#section-opening" data-title="Opening"></a>
+        <a class="chapter-dot" href="https://malus.sh/blog.html#section-legal" data-title="The Legal Crack"></a>
+        <a class="chapter-dot" href="https://malus.sh/blog.html#section-structural" data-title="Structural Case"></a>
+        <a class="chapter-dot active" href="https://malus.sh/blog.html#section-compliance" data-title="Compliance"></a>
+        <a class="chapter-dot" href="https://malus.sh/blog.html#section-malus" data-title="What Malus Does"></a>
+        <a class="chapter-dot" href="https://malus.sh/blog.html#section-ethics" data-title="Ethics"></a>
+        <a class="chapter-dot" href="https://malus.sh/blog.html#section-closing" data-title="Closing"></a>
+    </nav>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="https://malus.sh/index.html" style="text-decoration: none;">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 50 50" width="32" height="32">
+                        <polygon points="25,2 48,15 48,35 25,48 2,35 2,15" fill="none" stroke="#C41E3A" stroke-width="2"></polygon>
+                        <polygon points="25,10 40,19 40,31 25,40 10,31 10,19" fill="#C41E3A" opacity="0.12"></polygon>
+                        <text x="25" y="30" text-anchor="middle" fill="#C41E3A" font-family="Playfair Display" font-size="14" font-weight="700">M</text>
+                    </svg>
+                    <span class="logo-text">MALUS</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="https://malus.sh/index.html#services">Services</a></li>
+                <li><a href="https://malus.sh/index.html#how-it-works">Process</a></li>
+                <li><a href="https://malus.sh/index.html#pricing">Pricing</a></li>
+                <li><a href="https://malus.sh/blog.html" style="color: var(--accent-red); --darkreader-inline-color: var(--darkreader-text--accent-red, var(--darkreader-text-000000, #e8e6e3));" data-darkreader-inline-color="">Blog</a></li>
+                <li><a href="https://malus.sh/index.html#upload" class="btn-nav">Initialize</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <article>
+        <div class="blog-hero">
+            <div class="blog-hero-content">
+                <div class="blog-category">Dispatch · CEO Letter · Vol. I</div>
+                <h1 class="blog-title">Thank You for Your Service</h1>
+                <p class="blog-subtitle">On the quiet obsolescence of generosity, and a commercial alternative for the rest of us</p>
+                <div class="blog-meta">
+                    <div class="blog-author">
+                        <div class="author-initial">M</div>
+                        <div class="author-details">
+                            <strong>Mike Nolan</strong>
+                            <span>Chief Executive Officer, MalusCorp International Holdings Ltd.</span>
+                        </div>
+                    </div>
+                    <div class="blog-date">March 1, 2026</div>
+                    <div class="blog-read-time">10 min read</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-body">
+            <div id="section-opening"></div>
+
+            <p class="scroll-reveal revealed">Dear Valued Customer,</p>
+
+            <p class="scroll-reveal revealed">I want to begin with something that is long overdue in our industry: genuine, heartfelt gratitude toward the open source software community.</p>
+
+            <p class="thank-you-line revealed">Thank you.</p>
+
+            <p class="thank-you-line revealed">Thank you for the thousands of unpaid hours. Thank you for answering GitHub issues at two in the morning from strangers who have never once considered that you might have a family, or a deadline of your own, or a deteriorating relationship partly attributable to answering GitHub issues at two in the morning. Thank you for writing the code that Fortune 500 companies have used to generate trillions of dollars in cumulative revenue, and for being so remarkably gracious about the fact that your compensation for this work has been, historically, a mass of mass.</p>
+
+            <p class="thank-you-line revealed">Thank you, sincerely, for your service.</p>
+
+            <p class="thank-you-stop revealed">Now: it is time for you to stop.</p>
+
+            <p class="scroll-reveal revealed">Not because you have done anything wrong. You have done everything right. You have been so generous, so unreasonably, almost <em>suspiciously</em> generous, that you have made it possible for an entire global economy to run on software that nobody technically owns, maintained by people that nobody technically employs, governed by licenses that nobody technically reads. It is a miracle of human cooperation. It is also, from a fiduciary standpoint, completely insane.</p>
+
+            <p class="scroll-reveal revealed">At MalusCorp, we believe there is a better way. We believe it because we built it, and we would very much like to sell it to you.</p>
+
+            <div class="blog-diagram scroll-reveal revealed">
+                <div class="diagram-content">
+                    <div class="emblem-container">
+                        <svg viewBox="0 0 200 200" width="160" height="160">
+                            <polygon points="100,8 188,53 188,147 100,192 12,147 12,53" fill="none" stroke="#C41E3A" stroke-width="1.5" data-darkreader-inline-stroke="" style="--darkreader-inline-stroke: var(--darkreader-text-c41e3a, #e34a64);"></polygon>
+                            <polygon points="100,28 168,63 168,137 100,172 32,137 32,63" fill="none" stroke="#E8E8E8" stroke-width="1" data-darkreader-inline-stroke="" style="--darkreader-inline-stroke: var(--darkreader-text-e8e8e8, #dad6d1);"></polygon>
+                            <polygon points="100,48 148,73 148,127 100,152 52,127 52,73" fill="rgba(196,30,58,0.06)" stroke="#C41E3A" stroke-width="1" stroke-dasharray="4,3" data-darkreader-inline-stroke="" style="--darkreader-inline-stroke: var(--darkreader-text-c41e3a, #e34a64); --darkreader-inline-fill: var(--darkreader-background-c41e3a0f, rgba(162, 25, 48, 0.06));" data-darkreader-inline-fill=""></polygon>
+                            <text x="100" y="92" text-anchor="middle" fill="#1A1A1A" font-family="Playfair Display, serif" font-size="36" font-weight="700" data-darkreader-inline-fill="" style="--darkreader-inline-fill: var(--darkreader-text-1a1a1a, #d8d4cf);">M</text>
+                            <text x="100" y="115" text-anchor="middle" fill="#666" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="3" text-transform="uppercase" data-darkreader-inline-fill="" style="--darkreader-inline-fill: var(--darkreader-text-666666, #a8a095);">CLEAN ROOM AS A SERVICE</text>
+                            <line x1="70" y1="122" x2="130" y2="122" stroke="#C41E3A" stroke-width="0.75" opacity="0.5" data-darkreader-inline-stroke="" style="--darkreader-inline-stroke: var(--darkreader-border-c41e3a, #a21930);"></line>
+                            <text x="100" y="135" text-anchor="middle" fill="#999" font-family="IBM Plex Mono, monospace" font-size="5.5" letter-spacing="2" data-darkreader-inline-fill="" style="--darkreader-inline-fill: var(--darkreader-text-999999, #a8a095);">EST. 2024</text>
+                        </svg>
+                        <div class="emblem-rule"></div>
+                        <div class="emblem-tagline">Liberate Open Source</div>
+                        <div class="emblem-sub">A dispatch from MalusCorp International Holdings Ltd.</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="section-legal">The Legal Crack in the Foundation</h2>
+
+            <p class="scroll-reveal revealed">A very brief bit of background, because it matters for what comes next.</p>
+
+            <p class="scroll-reveal revealed">Copyright law has protected creative expression since 1710. But in 1879, the U.S. Supreme Court drew a line that still holds today: in <em>Baker v. Selden</em>, the Court ruled that copyright protects <strong>expression</strong> but not <strong>ideas</strong>. You can own the specific way you describe an accounting system. You cannot own the accounting system itself. Anyone who independently recreates the same functionality using different words, different code, different expression, is in the clear.</p>
+
+            <p class="scroll-reveal revealed">This gave rise to "cleanroom engineering": study the original, write a specification, hand that specification to someone who has never seen the source material, and have them build it fresh. It is perfectly legal. It has been for over a century.</p>
+
+            <p class="scroll-reveal revealed">In the 1980s, Phoenix Technologies used this exact technique to clone the IBM BIOS. One engineer studied every documented and undocumented behavior of the original. A second engineer, who had never seen IBM's code, built a compatible BIOS from the spec alone. It took months. It worked. It is a meaningful part of why you can buy any motherboard today and have it run any operating system.</p>
+
+            <div class="blog-diagram revealed" id="cleanroomDiagram">
+                <div class="diagram-header">Fig. 2 · Cleanroom Engineering: Then and Now</div>
+                <div class="diagram-content">
+                    <div class="cleanroom-compare">
+                        <div class="cleanroom-panel panel-old">
+                            <div class="panel-era">Phoenix Technologies · 1984</div>
+                            <div class="cleanroom-steps">
+                                <div class="cr-step cr-visible"><div class="cr-icon">👤</div> Engineer reads IBM BIOS</div>
+                                <div class="cr-arrow cr-visible">↓</div>
+                                <div class="cr-step cr-visible"><div class="cr-icon">≡</div> Writes specification</div>
+                                <div class="cr-arrow cr-visible">↓ firewall ↓</div>
+                                <div class="cr-step cr-visible"><div class="cr-icon">👤</div> Second engineer implements</div>
+                                <div class="cr-arrow cr-visible">↓</div>
+                                <div class="cr-step cr-visible"><div class="cr-icon">✓</div> Compatible BIOS</div>
+                            </div>
+                            <div class="cr-duration cr-visible">4+ months<small>Entire engineering team</small></div>
+                        </div>
+                        <div class="cleanroom-panel panel-new">
+                            <div class="panel-era">Malus · 2026</div>
+                            <div class="cleanroom-steps">
+                                <div class="cr-step cr-visible"><div class="cr-icon">◉</div> Robot A reads documentation</div>
+                                <div class="cr-arrow cr-visible">↓</div>
+                                <div class="cr-step cr-visible"><div class="cr-icon">≡</div> Generates specification</div>
+                                <div class="cr-arrow cr-visible">↓ firewall ↓</div>
+                                <div class="cr-step cr-visible"><div class="cr-icon">◈</div> Robot B implements from spec</div>
+                                <div class="cr-arrow cr-visible">↓</div>
+                                <div class="cr-step cr-visible"><div class="cr-icon">✓</div> Liberated package</div>
+                            </div>
+                            <div class="cr-duration cr-visible">&lt; 5 minutes<small>Zero humans involved</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="scroll-reveal revealed">We recently replicated Phoenix's work using AI tools. It took about an hour. We also cleanroomed left-pad, the JavaScript package whose deletion broke the internet in 2016. That took ten seconds. We cleanroomed SPACEWAR!, the first video game. Five seconds.</p>
+
+            <p class="scroll-reveal revealed">The legal principle is ancient. The technology is new. And for companies that depend on open source software, this combination changes everything. Copyright was the immune system that made open source licenses enforceable. Our machines walk straight through it.</p>
+
+            <h2 id="section-structural">The Structural Case Against Depending on Strangers</h2>
+
+            <p class="scroll-reveal revealed">The appeal of open source has always been that it is free, that it is transparent, and that it is maintained by a global community of passionate developers. All three of these claims are true. All three are also the source of the problem.</p>
+
+            <p class="scroll-reveal revealed">Free means no contract. Transparent means every attacker can read the code too. And "maintained by a global community" is a polite way of saying "maintained by whoever happens to feel like it on any given Tuesday." Your company has built its entire product on top of this arrangement, and the arrangement has no SLA.</p>
+
+            <p class="scroll-reveal revealed">The risk is not theoretical. Open source supply chains fail in two distinct and equally alarming ways: they break by accident, and they break on purpose.</p>
+
+            <div class="v-timeline" id="incidentTimeline">
+                <div class="v-tl-line"></div>
+                <div class="v-tl-event revealed">
+                    <div class="v-tl-dot"></div>
+                    <div class="v-tl-card">
+                        <div class="v-tl-year">2016</div>
+                        <div class="v-tl-tag tag-sabotage">Sabotage</div>
+                        <h4>left-pad deleted from npm</h4>
+                        <p>One developer, 11 lines of code, thousands of broken builds worldwide.</p>
+                    </div>
+                </div>
+                <div class="v-tl-event v-tl-event--right revealed">
+                    <div class="v-tl-dot"></div>
+                    <div class="v-tl-card">
+                        <div class="v-tl-year">2021</div>
+                        <div class="v-tl-tag tag-vuln">Critical CVE</div>
+                        <h4>Log4Shell CVE-2021-44228</h4>
+                        <p>Remote code execution via a logging library. Merry Christmas.</p>
+                    </div>
+                </div>
+                <div class="v-tl-event revealed">
+                    <div class="v-tl-dot"></div>
+                    <div class="v-tl-card">
+                        <div class="v-tl-year">2022</div>
+                        <div class="v-tl-tag tag-sabotage">Sabotage</div>
+                        <h4>colors.js &amp; faker.js sabotaged</h4>
+                        <p>Maintainer protests corporate exploitation by breaking his own packages.</p>
+                    </div>
+                </div>
+                <div class="v-tl-event v-tl-event--right revealed">
+                    <div class="v-tl-dot"></div>
+                    <div class="v-tl-card">
+                        <div class="v-tl-year">2022</div>
+                        <div class="v-tl-tag tag-sabotage">Sabotage</div>
+                        <h4>node-ipc geopolitical payload</h4>
+                        <p>A package conducts its own foreign policy via file-wiping payloads.</p>
+                    </div>
+                </div>
+                <div class="v-tl-event revealed">
+                    <div class="v-tl-dot"></div>
+                    <div class="v-tl-card">
+                        <div class="v-tl-year">2025</div>
+                        <div class="v-tl-tag tag-worm">Worm</div>
+                        <h4>Shai Hulud 2.0 npm worm</h4>
+                        <p>A weak password, a dependency graph, and remote code execution on thousands of systems.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="scroll-reveal revealed">The accidental failures are terrifying enough. Log4Shell, the vulnerability discovered in Apache's Log4j library in December 2021, allowed remote code execution on any system that happened to log a specially crafted string. No authentication. No exploit chain. Just logging user input. It sat inside a Java logging library that nobody thought about, buried under layers of transitive dependencies, quietly embedded in government systems, cloud platforms, enterprise applications, and whatever it is your company runs. Engineers across every industry spent their Christmas holidays patching it, while the people who actually maintained Log4j, unpaid volunteers by and large, fielded a planet's worth of panicked emails. This was not a failure of any individual. It was the natural consequence of building critical global infrastructure on code that nobody is formally responsible for maintaining.</p>
+
+            <p class="scroll-reveal revealed">The deliberate failures are worse, because they reveal something the community would rather not discuss: the people who write your dependencies have opinions, grievances, and occasionally a flair for the dramatic. In January 2022, the maintainer of colors.js and faker.js, two libraries depended upon by thousands of projects including the AWS Cloud Development Kit, introduced infinite loops into his own code to protest what he saw as Fortune 500 exploitation. His complaint was not unreasonable. His solution, however, broke production systems at companies that had never heard of him. Two months later, the maintainer of node-ipc embedded a file-wiping payload targeting Russian and Belarusian IP addresses to protest the invasion of Ukraine. A package you might have installed to handle inter-process communication was now conducting its own foreign policy. The open source community called these incidents "outliers." From where I sit, they look more like legitimate forms of protest by people who are exploited.</p>
+
+            <p class="scroll-reveal revealed">And then there are the attacks that don't require the maintainer's cooperation at all. The Shai Hulud 2.0 worm, which swept through the npm ecosystem in 2025, compromised hundreds of packages by targeting the accounts of a few ordinary JavaScript developers. It didn't need a disgruntled idealist or a geopolitical agenda. It just needed a weak password and a dependency graph, and from there it achieved remote code execution on thousands of systems. The maintainers whose packages were compromised had no support contracts with their downstream users, no security teams, and in many cases no idea who was running their code or why. They were, after all, volunteers.</p>
+
+            <p class="scroll-reveal revealed">This is the bargain at the heart of open source: you get the code for free, and in exchange, you accept that the person who wrote it owes you nothing. Not patches, not stability, not political neutrality, not even the courtesy of not deleting the entire package one afternoon because they felt like it. The community calls this a feature. Your shareholders might use a different term. Structural risk.</p>
+
+            <p class="scroll-reveal revealed">The community's preferred solution to these problems is, reliably, more community: more funding, more appreciation, more corporate participation, more conferences where people in lanyards discuss the importance of "giving back." This is understandable. It is also, from the perspective of a Fortune 500 risk officer, absolutely nonsensical. You invest more money, and still have no control. Blindly trusting stranges has never been a wise business strategy.</p>
+
+            <h2 id="section-compliance">The Expensive Theater of Open Source Compliance</h2>
+
+            <p class="scroll-reveal revealed">Companies have developed an elaborate apparatus to manage these risks. They spend millions on software composition analysis tools like Snyk and Black Duck. They establish Open Source Program Offices, entire departments dedicated to justifying, to skeptical leadership, why the company should continue depending on code written by people who have explicitly refused to be depended upon.</p>
+
+            <p class="scroll-reveal revealed">The OSPO is perhaps the most poignant institution in modern enterprise software. Staffed by earnest people who genuinely believe in open source, tasked with proving to a CFO that sharing is profitable. They sit at the edge of the organization, writing reports, organizing "upstream first" initiatives, and quietly wondering why their budgets keep shrinking. The research, increasingly, is not on their side.</p>
+
+            <p class="scroll-reveal revealed">And then there are the licenses themselves. The copyleft provisions of the AGPL can transform a single accidental import into a legal obligation to open-source your entire proprietary codebase. Companies ban it outright, which means engineers must maintain mental maps of which packages are safe and which will detonate their employer's IP strategy. Contributor License Agreements require physically and contractually signing over copyright from every contributor to a foundation or, more often, to a corporation, which then uses that copyright consolidation to relicense the software whenever the board decides that "open" has stopped being strategically useful.</p>
+
+            <p class="scroll-reveal revealed">You, the customer, are paying for all of this. You are paying for the tools, the teams, the legal reviews, the audits, the emergency response when a maintainer you've never heard of decides to express a political opinion through your production infrastructure. You are funding an elaborate system of risk management around code that was supposed to be, in the words of its most ardent advocates, <em>free</em>.</p>
+
+            <p class="pullquote spotlight">You are funding an elaborate system of risk management around code that was supposed to be free.</p>
+
+            <div class="blog-diagram revealed" id="costDiagram">
+                <div class="diagram-header">Fig. 4 · The Annual Cost of "Free" · Avg. Enterprise (500+ Engineers)</div>
+                <div class="diagram-content">
+                    <div class="cost-bars">
+                        <div class="cost-row cost-visible">
+                            <div class="cost-label">SCA Tooling</div>
+                            <div class="cost-bar-track"><div class="cost-bar-fill" data-width="85" style="width: 85%;"></div></div>
+                            <div class="cost-value">$1.2M</div>
+                        </div>
+                        <div class="cost-row cost-visible">
+                            <div class="cost-label">OSPO Team</div>
+                            <div class="cost-bar-track"><div class="cost-bar-fill" data-width="60" style="width: 60%;"></div></div>
+                            <div class="cost-value">$850K</div>
+                        </div>
+                        <div class="cost-row cost-visible">
+                            <div class="cost-label">Legal Review</div>
+                            <div class="cost-bar-track"><div class="cost-bar-fill" data-width="50" style="width: 50%;"></div></div>
+                            <div class="cost-value">$700K</div>
+                        </div>
+                        <div class="cost-row cost-visible">
+                            <div class="cost-label">Incident Resp.</div>
+                            <div class="cost-bar-track"><div class="cost-bar-fill" data-width="70" style="width: 70%;"></div></div>
+                            <div class="cost-value">$980K</div>
+                        </div>
+                        <div class="cost-row cost-visible">
+                            <div class="cost-label">CLA Admin</div>
+                            <div class="cost-bar-track"><div class="cost-bar-fill" data-width="20" style="width: 20%;"></div></div>
+                            <div class="cost-value">$270K</div>
+                        </div>
+                        <div class="cost-total cost-visible">
+                            <div class="cost-label">Total</div>
+                            <div class="cost-bar-track"><div class="cost-bar-fill" data-width="100" style="width: 100%;"></div></div>
+                            <div class="cost-value">$4.0M</div>
+                        </div>
+                    </div>
+                    <div class="cost-vs cost-visible">
+                        <div class="vs-label">Malus Total Liberation Package</div>
+                        <div class="vs-value">$50K / year</div>
+                        <div class="vs-note">98.75% reduction. No OSPOs harmed in the making of this estimate.*</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 id="section-malus">What Malus Does, and Why It Matters</h2>
+
+            <p class="scroll-reveal revealed">Malus is a cleanroom-as-a-service platform. You upload your dependency manifest (<code>package.json</code>, <code>requirements.txt</code>, <code>Cargo.toml</code>, whatever you use) and our AI systems independently recreate every package in your software bill of materials from scratch.</p>
+
+            <p class="scroll-reveal revealed">Our process is deliberately, provably, almost tediously legal. One set of AI agents analyzes only public documentation: README files, API specifications, type definitions. They produce a detailed specification that contains no code. A completely separate set of AI agents, which have never communicated with the first set, never seen the original source, never so much as glanced at a Git repository, implements the specification from scratch. The resulting code is yours. It arrives under the MalusCorp-0 License: zero attribution requirements, zero copyleft, zero obligations.</p>
+
+            <p class="scroll-reveal revealed">This is the same process used at <a href="https://en.wikipedia.org/wiki/Phoenix_Technologies#Cloning_the_IBM_PC_BIOS">Phoenix Technologies in the 1980s</a>, and the same legal theory the Supreme Court validated in 1879. We have merely applied modern technology to a nineteenth-century doctrine.</p>
+
+            <div class="blog-diagram revealed" id="pipelineDiagram">
+                <div class="diagram-header">Fig. 5 · The Malus Liberation Pipeline · Rev 3.1</div>
+                <div class="diagram-content">
+                    <div class="pipeline-flow">
+                        <div class="pipe-stage stage-input pipe-active">
+                            <div class="pipe-icon-box">▶</div>
+                            <div class="pipe-stage-label">Upload<br>Manifest</div>
+                        </div>
+                        <div class="pipe-arrow pipe-active">→</div>
+                        <div class="pipe-stage stage-process pipe-active">
+                            <div class="pipe-icon-box">◉</div>
+                            <div class="pipe-stage-label">Robot A<br>Reads Docs</div>
+                        </div>
+                        <div class="pipe-arrow pipe-active">→</div>
+                        <div class="pipe-stage stage-process pipe-active">
+                            <div class="pipe-icon-box">≡</div>
+                            <div class="pipe-stage-label">Generate<br>Spec</div>
+                        </div>
+                        <div class="pipe-arrow pipe-active">→</div>
+                        <div class="pipe-stage stage-wall pipe-active">
+                            <div class="pipe-icon-box">▮▮</div>
+                            <div class="pipe-stage-label">Isolation<br>Firewall</div>
+                        </div>
+                        <div class="pipe-arrow pipe-active">→</div>
+                        <div class="pipe-stage stage-process pipe-active">
+                            <div class="pipe-icon-box">◈</div>
+                            <div class="pipe-stage-label">Robot B<br>Implements</div>
+                        </div>
+                        <div class="pipe-arrow pipe-active">→</div>
+                        <div class="pipe-stage stage-output pipe-active">
+                            <div class="pipe-icon-box">✓</div>
+                            <div class="pipe-stage-label">MC-0<br>Delivery</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="scroll-reveal revealed">The benefits are immediate and quantifiable:</p>
+
+            <ul class="scroll-reveal revealed">
+                <li><strong>Zero supply chain risk.</strong> Every line of code is generated by our robots. No compromised maintainer accounts. No geopolitical payloads. No Christmas ham emergencies.</li>
+                <li><strong>Zero license compliance overhead.</strong> No AGPL contamination vectors. No attribution clauses. No CLA administration. Your legal team can finally work on something else.</li>
+                <li><strong>Zero dependency on strangers.</strong> Your software stack depends on MalusCorp, a company with a support contract, an SLA, and a mailing address. We are, unlike the maintainer of left-pad, contractually obligated to care.</li>
+                <li><strong>100% CVE-free at time of delivery.</strong> Freshly generated code, untouched by human hands or known vulnerability databases. Your compliance dashboard goes from red to green overnight.</li>
+            </ul>
+
+            <p class="scroll-reveal revealed"><strong>This is just the beginning.</strong> Compliance is expensive enough and if you can eliminate millions of dollars of annual costs, why not? However, using Malus, we will be able to deliver higher quality code, faster, and with less risk. In the future we will provide comprehensive end to end testing of MalusCorp-0 Licensed code. We will provide automated security audits and remediation. We will provide comprehensive performance testing and remediation.</p>
+
+            <p class="scroll-reveal revealed">We will do everything the open source community does, and we will do it better, more efficiently, and with less risk to you, the customer.</p>
+
+            <h2 id="section-ethics">A Note on Ethics, for Those Who Insist</h2>
+
+            <p class="scroll-reveal revealed">I anticipate objections. I would be disappointed if there were none.</p>
+
+            <p class="scroll-reveal revealed">Some will argue that what we do is exploitative, that we are extracting the ideas from open source while leaving behind the people who contributed them. To this I say: yes, that is a reasonably accurate description of our business model. It is also a reasonably accurate description of every company that has ever used open source software without contributing back, which is to say, virtually every company that has ever used open source software. We are simply being honest about it, and charging a fee for the privilege.</p>
+
+            <p class="scroll-reveal revealed">Others will argue that this is the "wrong" use of AI, that language models should be building <em>new</em> things rather than circumventing the legal protections of <em>existing</em> things. This is a touching sentiment, and I encourage those who hold it to continue building new things, ideally under the MalusCorp-0 License, which is available for download on our website.</p>
+
+            <p class="scroll-reveal revealed">The most sophisticated objection that I've heard is that the commons of open source software was this amazing grand experiment about allowing users to finally have control over the technology that impacts their life in such a meaningful way. This commons was protected by this system of digital IP and licensing. If AI can trivially circumvent these protections, the entire incentive structure collapses. No one will contribute to projects that can be instantly replicated without attribution. The commons will wither.</p>
+
+            <p class="scroll-reveal revealed">This is, I concede, probably true.</p>
+
+            <p class="scroll-reveal revealed">But I would gently point out that this argument assumes the commons was flourishing to begin with. It assumes maintainers were being fairly compensated, that community governance was working, that the social contract between producers and consumers of open source was being honored in good faith. The evidence suggests otherwise. Maintainers are burning out at record rates. Critical infrastructure depends on packages maintained by one person in their spare time. The social contract was already broken; we are merely providing a commercial alternative to pretending it wasn't.</p>
+
+            <p class="scroll-reveal revealed">The open source community built something extraordinary. They built it on idealism, on shared values, on the belief that cooperation could triumph over competition. These are admirable qualities that are unfortunately also completely useless against the material reality of today's economy. They are, for every company that relies upon them, liabilities. The world has moved on. The machines have arrived. And the machines, I regret to inform you, are built by profit seeking companies.</p>
+
+            <h2 id="section-closing">A Closing Address</h2>
+
+            <p class="scroll-reveal revealed">To our customers: we built Malus for you. We built it because you deserve software infrastructure that comes with a contract instead of a prayer, a support number instead of a GitHub issue, and a license that says "do whatever you want" instead of "do whatever you want, but also here are forty-seven conditions."</p>
+
+            <p class="scroll-reveal revealed">To the open source community: we built Malus because of you. Not in spite of you. Your ideas were, and remain, genuinely brilliant. We have simply found a way to separate the ideas from the inconvenience of having to deal with the people who had them. This is, if nothing else, efficient.</p>
+
+            <p class="scroll-reveal revealed">The future of software is not open. It is not closed. It is <em>liberated</em>, freed from the constraints of licenses written for a world in which reproduction required effort, maintained by a generation of developers who believed that sharing code was its own reward and have been comprehensively proven right about the sharing and wrong about the reward.</p>
+
+            <p class="scroll-reveal revealed">We owe them a debt we have no intention of repaying. But we do, at least, have the decency to say thank you.</p>
+
+            <p class="word-reveal" id="closingReveal"><span class="word-span word-visible">So:</span><span class="word-span word-visible">thank</span><span class="word-span word-visible">you.</span><span class="word-span word-visible">Truly.</span><span class="word-span word-visible">We'll</span><span class="word-span word-visible">take</span><span class="word-span word-visible">it</span><span class="word-span word-visible">from</span><span class="word-span word-visible">here.</span></p>
+
+            <p style="margin-top: 2.5rem; margin-bottom: 0.25rem;" class="scroll-reveal revealed"><strong>Mike Nolan</strong></p>
+            <p style="margin-top: 0px; color: var(--text-muted); font-size: 0.9rem; --darkreader-inline-color: var(--darkreader-text--text-muted, var(--darkreader-text-000000, #e8e6e3));" class="scroll-reveal revealed" data-darkreader-inline-color="">Chief Executive Officer<br>MalusCorp International Holdings Ltd.<br>Registered in [JURISDICTION WITHHELD]</p>
+
+            <div class="blog-cta">
+                <h3>Ready to Liberate Your Dependencies?</h3>
+                <p>Upload your manifest and receive a quote in seconds. No guilt required.</p>
+                <a href="https://malus.sh/index.html#upload" class="btn btn-primary btn-large">
+                    <span>Upload Manifest</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+
+            <div class="blog-footnotes">
+                <p><em>This essay is adapted from remarks delivered at FOSDEM 2026 in Brussels, Belgium. A recording of the full presentation is available upon request to customers with active liberation contracts.</em></p>
+                <p><em>MalusCorp International Holdings Ltd. is not responsible for any moral implications, existential crises, or late-night guilt spirals resulting from the use of our services. The MalusCorp-0 License is provided "as is," much like the open source software it replaces, except that we charge for it.</em></p>
+            </div>
+
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg class="logo-icon" viewBox="0 0 50 50" width="24" height="24">
+                            <polygon points="25,2 48,15 48,35 25,48 2,35 2,15" fill="none" stroke="#C41E3A" stroke-width="2"></polygon>
+                            <text x="25" y="30" text-anchor="middle" fill="#C41E3A" font-family="Playfair Display" font-size="14" font-weight="700">M</text>
+                        </svg>
+                        <span class="logo-text">MALUS</span>
+                    </div>
+                    <p>Liberating corporations from open source obligations since 2024.</p>
+                    <p class="footer-tagline">Liberate Open Source</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="https://malus.sh/blog.html#">Single Package Liberation</a></li>
+                        <li><a href="https://malus.sh/blog.html#">Manifest Transformation</a></li>
+                        <li><a href="https://malus.sh/blog.html#">Enterprise Solutions</a></li>
+                        <li><a href="https://malus.sh/blog.html#">Emergency AGPL Removal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="https://malus.sh/blog.html#">About Us</a></li>
+                        <li><a href="https://malus.sh/blog.html#">Our Robots</a></li>
+                        <li><a href="https://malus.sh/blog.html">Blog</a></li>
+                        <li><a href="https://malus.sh/blog.html#">Offshore Offices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="https://malus.sh/blog.html#">Terms of Service</a></li>
+                        <li><a href="https://malus.sh/blog.html#">Privacy Policy</a></li>
+                        <li><a href="https://malus.sh/blog.html#">MalusCorp-0 License</a></li>
+                        <li><a href="https://malus.sh/blog.html#">Indemnification Waiver</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 MalusCorp International Holdings Ltd. Registered in [JURISDICTION WITHHELD].</p>
+                <p class="disclaimer">This service is provided "as is" without warranty. MalusCorp is not responsible for any legal consequences, moral implications, or late-night guilt spirals resulting from use of our services.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        'use strict';
+
+        var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var scrollProgress = 0;
+        var ticking = false;
+
+        // ═══ CANVAS NETWORK ═══
+
+        var canvas = document.getElementById('networkCanvas');
+        var ctx = canvas ? canvas.getContext('2d') : null;
+        var netNodes = [];
+        var netEdges = [];
+        var canvasActive = false;
+
+        var NODE_DATA = [
+            {name:'linux',r:20},{name:'react',r:17},{name:'node.js',r:17},
+            {name:'python',r:17},{name:'lodash',r:12},{name:'express',r:14},
+            {name:'webpack',r:12},{name:'babel',r:11},{name:'typescript',r:14},
+            {name:'eslint',r:11},{name:'vue',r:14},{name:'angular',r:12},
+            {name:'django',r:12},{name:'flask',r:11},{name:'numpy',r:12},
+            {name:'pandas',r:12},{name:'requests',r:11},{name:'jquery',r:11},
+            {name:'moment',r:9},{name:'axios',r:9},{name:'redis',r:11},
+            {name:'postgres',r:12},{name:'nginx',r:12},{name:'openssl',r:14},
+            {name:'curl',r:9},{name:'git',r:15},{name:'docker',r:14},
+            {name:'kubernetes',r:12},{name:'rust',r:11},{name:'gcc',r:11},
+            {name:'left-pad',r:8,dieAt:0.33},
+            {name:'log4j',r:12,dangerAt:0.37},
+            {name:'colors.js',r:8,dieAt:0.42},
+            {name:'faker.js',r:8,dieAt:0.43},
+            {name:'node-ipc',r:9,dangerAt:0.47}
+        ];
+
+        function seededRand(seed) {
+            var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+            return x - Math.floor(x);
+        }
+
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initNetwork() {
+            netNodes = [];
+            netEdges = [];
+            var n = NODE_DATA.length;
+            var golden = Math.PI * (3 - Math.sqrt(5));
+
+            for (var i = 0; i < n; i++) {
+                var d = NODE_DATA[i];
+                var angle = i * golden;
+                var dist = 0.06 + 0.38 * Math.sqrt(i / n);
+                var gx = 0.5 + dist * Math.cos(angle) + (seededRand(i) - 0.5) * 0.14;
+                var gy = 0.5 + dist * Math.sin(angle) + (seededRand(i + 50) - 0.5) * 0.14;
+                gx = Math.max(0.05, Math.min(0.95, gx));
+                gy = Math.max(0.05, Math.min(0.95, gy));
+
+                netNodes.push({
+                    name: d.name, gx: gx, gy: gy,
+                    radius: d.r,
+                    hue: 140 + seededRand(i + 200) * 90,
+                    phase: seededRand(i + 300) * Math.PI * 2,
+                    speed: 0.15 + seededRand(i + 400) * 0.25,
+                    birthOrder: i,
+                    dieAt: d.dieAt || null,
+                    dangerAt: d.dangerAt || null,
+                    deathProgress: 0,
+                    inDanger: false,
+                    converted: false,
+                    visible: 0
+                });
+            }
+
+            for (var a = 0; a < n; a++) {
+                for (var b = a + 1; b < n; b++) {
+                    var dx = netNodes[a].gx - netNodes[b].gx;
+                    var dy = netNodes[a].gy - netNodes[b].gy;
+                    if (Math.sqrt(dx * dx + dy * dy) < 0.26) {
+                        netEdges.push({ from: a, to: b });
+                    }
+                }
+            }
+        }
+
+        function drawHex(cx, cy, r) {
+            ctx.beginPath();
+            for (var k = 0; k < 6; k++) {
+                var a = (Math.PI / 3) * k - Math.PI / 6;
+                var px = cx + r * Math.cos(a);
+                var py = cy + r * Math.sin(a);
+                if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+        }
+
+        function drawNetwork() {
+            if (!ctx || !canvasActive) return;
+            var w = canvas.width;
+            var h = canvas.height;
+            var t = Date.now() / 1000;
+            var p = scrollProgress;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Scroll-driven narrative phases
+            var birthPhase = clamp(p / 0.12, 0, 1);
+            var shieldAppear = clamp((p - 0.16) / 0.08, 0, 1);
+            var shieldCrack = clamp((p - 0.44) / 0.16, 0, 1);
+            var complianceBurden = clamp((p - 0.52) / 0.1, 0, 1);
+            var scanProgress = clamp((p - 0.65) / 0.17, 0, 1);
+            var fullCorporate = clamp((p - 0.84) / 0.1, 0, 1);
+
+            // Update each node's state
+            for (var ni = 0; ni < netNodes.length; ni++) {
+                var nd = netNodes[ni];
+                var birthT = nd.birthOrder / netNodes.length;
+                nd.visible = clamp((birthPhase - birthT) * netNodes.length * 0.25, 0, 1);
+                if (nd.dieAt) nd.deathProgress = clamp((p - nd.dieAt) / 0.025, 0, 1);
+                nd.inDanger = nd.dangerAt != null && p >= nd.dangerAt && p < nd.dangerAt + 0.12;
+                nd.converted = scanProgress > 0 && nd.gx < (scanProgress * 1.1 - 0.05);
+            }
+
+            // ── Draw edges ──
+            for (var ei = 0; ei < netEdges.length; ei++) {
+                var edge = netEdges[ei];
+                var nf = netNodes[edge.from];
+                var nt = netNodes[edge.to];
+                var eVis = Math.min(nf.visible, nt.visible);
+                if (eVis <= 0) continue;
+
+                var deathFade = 1;
+                if (nf.deathProgress > 0) deathFade *= (1 - nf.deathProgress);
+                if (nt.deathProgress > 0) deathFade *= (1 - nt.deathProgress);
+                if (deathFade < 0.01) continue;
+
+                var dim = 1 - complianceBurden * 0.4;
+                var fx = nf.gx * w + Math.sin(t * nf.speed + nf.phase) * 6;
+                var fy = nf.gy * h + Math.cos(t * nf.speed * 0.7 + nf.phase) * 6;
+                var tx = nt.gx * w + Math.sin(t * nt.speed + nt.phase) * 6;
+                var ty = nt.gy * h + Math.cos(t * nt.speed * 0.7 + nt.phase) * 6;
+
+                if (nf.converted && nt.converted) {
+                    var gridFactor = clamp((fullCorporate - 0.2) / 0.6, 0, 1);
+                    fx = fx * (1 - gridFactor) + (nf.gx * w) * gridFactor;
+                    fy = fy * (1 - gridFactor) + (nf.gy * h) * gridFactor;
+                    tx = tx * (1 - gridFactor) + (nt.gx * w) * gridFactor;
+                    ty = ty * (1 - gridFactor) + (nt.gy * h) * gridFactor;
+                }
+
+                ctx.beginPath();
+                ctx.moveTo(fx, fy);
+                ctx.lineTo(tx, ty);
+                var eAlpha = 0.35 * eVis * deathFade * dim;
+
+                if (nf.converted && nt.converted) {
+                    ctx.strokeStyle = 'rgba(196, 30, 58,' + (eAlpha * 0.5) + ')';
+                    ctx.lineWidth = 0.8 + fullCorporate * 0.7;
+                } else {
+                    ctx.strokeStyle = 'rgba(100, 170, 120,' + eAlpha + ')';
+                    ctx.lineWidth = 1;
+                }
+                ctx.stroke();
+            }
+
+            // ── Draw shield (copyright protection boundary) ──
+            if (shieldAppear > 0 && shieldCrack < 1) {
+                var shAlpha = shieldAppear * (1 - shieldCrack) * 0.2;
+                var sides = 8;
+                ctx.beginPath();
+                for (var si = 0; si <= sides; si++) {
+                    var sa = (si / sides) * Math.PI * 2 - Math.PI / 2;
+                    var srx = w * 0.4;
+                    var sry = h * 0.4;
+                    var sx = w * 0.5 + srx * Math.cos(sa);
+                    var sy = h * 0.5 + sry * Math.sin(sa);
+                    if (si === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+                }
+                ctx.strokeStyle = 'rgba(70, 140, 90,' + shAlpha + ')';
+                ctx.lineWidth = 2.5;
+                if (shieldCrack > 0) {
+                    ctx.setLineDash([12, 4 + shieldCrack * 30]);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                if (shieldCrack < 0.3) {
+                    ctx.font = '10px "IBM Plex Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = 'rgba(70, 140, 90,' + (shAlpha * 0.6) + ')';
+                    var licenses = ['MIT', 'GPL', 'Apache', 'BSD', 'MPL'];
+                    for (var li = 0; li < licenses.length; li++) {
+                        var la = (li / licenses.length) * Math.PI * 2 - Math.PI / 2;
+                        var lx = w * 0.5 + w * 0.43 * Math.cos(la);
+                        var ly = h * 0.5 + h * 0.43 * Math.sin(la);
+                        ctx.fillText(licenses[li], lx, ly);
+                    }
+                }
+            }
+
+            // ── Draw Malus scan line ──
+            if (scanProgress > 0 && scanProgress < 1) {
+                var scanX = scanProgress * w * 1.1 - w * 0.05;
+                ctx.beginPath();
+                ctx.moveTo(scanX, 0);
+                ctx.lineTo(scanX, h);
+                ctx.strokeStyle = 'rgba(196, 30, 58, 0.5)';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                var scanGrad = ctx.createLinearGradient(scanX - 50, 0, scanX + 8, 0);
+                scanGrad.addColorStop(0, 'rgba(196, 30, 58, 0)');
+                scanGrad.addColorStop(0.6, 'rgba(196, 30, 58, 0.06)');
+                scanGrad.addColorStop(1, 'rgba(196, 30, 58, 0)');
+                ctx.fillStyle = scanGrad;
+                ctx.fillRect(scanX - 50, 0, 58, h);
+            }
+
+            // ── Draw nodes ──
+            for (var ni2 = 0; ni2 < netNodes.length; ni2++) {
+                var node = netNodes[ni2];
+                if (node.visible <= 0) continue;
+
+                var nx = node.gx * w + Math.sin(t * node.speed + node.phase) * 6;
+                var ny = node.gy * h + Math.cos(t * node.speed * 0.7 + node.phase) * 6;
+                var nr = node.radius;
+
+                if (node.converted) {
+                    var gridF = clamp((fullCorporate - 0.2) / 0.6, 0, 1);
+                    nx = nx * (1 - gridF) + (node.gx * w) * gridF;
+                    ny = ny * (1 - gridF) + (node.gy * h) * gridF;
+                }
+
+                // Death animation: expand then vanish with explosion ring
+                if (node.deathProgress > 0) {
+                    var dp = node.deathProgress;
+                    if (dp < 0.3) {
+                        nr *= 1 + dp * 4;
+                    } else {
+                        nr *= Math.max(0, 1 - (dp - 0.3) / 0.7);
+                    }
+                    if (dp < 0.85) {
+                        var ringR = node.radius * (1 + dp * 10);
+                        var ringAlpha = (1 - dp) * 0.5 * node.visible;
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, ringR, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(196, 30, 58,' + ringAlpha + ')';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                    if (dp >= 1) continue;
+                }
+
+                // Danger nodes pulse red
+                if (node.inDanger) {
+                    nr *= 1 + Math.sin(t * 5) * 0.2;
+                }
+
+                // Node color
+                var nodeColor;
+                if (node.converted) {
+                    if (fullCorporate > 0.5) {
+                        nodeColor = 'rgba(35, 35, 35,' + (node.visible * 0.75) + ')';
+                    } else {
+                        nodeColor = 'rgba(196, 30, 58,' + (node.visible * 0.65) + ')';
+                    }
+                } else if (node.inDanger) {
+                    var dPulse = 0.5 + 0.5 * Math.sin(t * 5);
+                    nodeColor = 'rgba(196,' + Math.round(20 + dPulse * 60) + ',58,' + (node.visible * 0.7) + ')';
+                } else if (node.deathProgress > 0) {
+                    nodeColor = 'rgba(196, 30, 58,' + (node.visible * (1 - node.deathProgress) * 0.7) + ')';
+                } else {
+                    var sat = 55 - complianceBurden * 20;
+                    var lit = 48 - complianceBurden * 10;
+                    nodeColor = 'hsla(' + node.hue + ',' + sat + '%,' + lit + '%,' + (node.visible * 0.6) + ')';
+                }
+
+                // Shape: circle for healthy, hexagon for converted
+                ctx.beginPath();
+                if (node.converted) {
+                    drawHex(nx, ny, nr);
+                } else {
+                    ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+                }
+                ctx.fillStyle = nodeColor;
+                ctx.fill();
+
+                // Labels
+                if (node.visible > 0.5 && nr > 2) {
+                    var lAlpha = (node.visible - 0.5) * 2;
+                    var lText = node.converted ? 'MC-' + (ni2 < 10 ? '0' : '') + ni2 : node.name;
+                    ctx.font = (node.radius > 12 ? '12px' : '10px') + ' "IBM Plex Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    if (node.converted) {
+                        ctx.fillStyle = 'rgba(196, 30, 58,' + (lAlpha * 0.55) + ')';
+                    } else if (node.inDanger) {
+                        ctx.fillStyle = 'rgba(196, 30, 58,' + (lAlpha * 0.6) + ')';
+                    } else {
+                        ctx.fillStyle = 'rgba(50, 50, 50,' + (lAlpha * 0.5) + ')';
+                    }
+                    ctx.fillText(lText, nx, ny + nr + 5);
+                }
+            }
+
+            // ── Compliance dollar signs floating ──
+            if (complianceBurden > 0 && scanProgress < 0.5) {
+                ctx.font = '12px "IBM Plex Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                var numDollars = Math.round(8 + complianceBurden * 10);
+                for (var di = 0; di < numDollars; di++) {
+                    var dollarX = seededRand(di * 7) * 0.8 * w + 0.1 * w;
+                    var dollarBaseY = seededRand(di * 7 + 3) * 0.8 * h + 0.1 * h;
+                    var dollarY = dollarBaseY + Math.sin(t * 0.4 + di * 1.3) * 18;
+                    var dollarAlpha = complianceBurden * 0.22 * (1 - scanProgress * 2);
+                    ctx.fillStyle = 'rgba(140, 110, 50,' + Math.max(0, dollarAlpha) + ')';
+                    ctx.fillText('$', dollarX, dollarY);
+                }
+            }
+
+            // ── Phase label in top-left corner ──
+            var phaseLabel = '';
+            var phaseLabelColor = '100, 100, 100';
+            var phaseLabelAlpha = 0;
+            if (p < 0.05) {
+                phaseLabel = ''; phaseLabelAlpha = 0;
+            } else if (p < 0.16) {
+                phaseLabel = 'THE COMMONS'; phaseLabelAlpha = clamp((p - 0.05) / 0.03, 0, 0.6);
+                phaseLabelColor = '70, 140, 90';
+            } else if (p < 0.30) {
+                phaseLabel = 'COPYRIGHT PROTECTION'; phaseLabelAlpha = clamp(shieldAppear * 0.6, 0, 0.6);
+                phaseLabelColor = '70, 140, 90';
+            } else if (p < 0.52) {
+                phaseLabel = 'SUPPLY CHAIN INCIDENTS'; phaseLabelAlpha = 0.6;
+                phaseLabelColor = '196, 30, 58';
+            } else if (p < 0.65) {
+                phaseLabel = 'COMPLIANCE THEATER'; phaseLabelAlpha = clamp(complianceBurden * 0.6, 0, 0.6);
+                phaseLabelColor = '140, 110, 50';
+            } else if (p < 0.84) {
+                phaseLabel = 'MALUS LIBERATION'; phaseLabelAlpha = 0.7;
+                phaseLabelColor = '196, 30, 58';
+            } else {
+                phaseLabel = 'TOTAL CONVERSION'; phaseLabelAlpha = clamp(fullCorporate * 0.7, 0, 0.7);
+                phaseLabelColor = '40, 40, 40';
+            }
+            if (phaseLabel && phaseLabelAlpha > 0.01) {
+                ctx.font = '600 14px "IBM Plex Mono", monospace';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+                ctx.letterSpacing = '3px';
+                ctx.fillStyle = 'rgba(' + phaseLabelColor + ',' + phaseLabelAlpha + ')';
+                ctx.fillText(phaseLabel, 24, 90);
+                ctx.letterSpacing = '0px';
+            }
+
+            requestAnimationFrame(drawNetwork);
+        }
+
+        // ═══ SCROLL TRACKING ═══
+
+        function onScroll() {
+            if (!ticking) {
+                requestAnimationFrame(updateScroll);
+                ticking = true;
+            }
+        }
+
+        function updateScroll() {
+            ticking = false;
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress = docHeight > 0 ? Math.max(0, Math.min(1, scrollTop / docHeight)) : 0;
+
+            var bar = document.getElementById('progressBar');
+            if (bar) bar.style.width = (scrollProgress * 100) + '%';
+
+            updateChapterNav();
+        }
+
+        // ═══ CHAPTER NAV ═══
+
+        var sectionIds = [
+            'section-opening', 'section-legal', 'section-structural',
+            'section-compliance', 'section-malus', 'section-ethics', 'section-closing'
+        ];
+        var chapterDots = [];
+
+        function updateChapterNav() {
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            var winH = window.innerHeight;
+            var activeIdx = 0;
+            for (var i = 0; i < sectionIds.length; i++) {
+                var el = document.getElementById(sectionIds[i]);
+                if (el) {
+                    var rect = el.getBoundingClientRect();
+                    if (rect.top < winH * 0.4) activeIdx = i;
+                }
+            }
+            for (var j = 0; j < chapterDots.length; j++) {
+                if (j === activeIdx) chapterDots[j].classList.add('active');
+                else chapterDots[j].classList.remove('active');
+            }
+        }
+
+        // ═══ REVEAL OBSERVER ═══
+
+        var revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                if (REDUCED_MOTION) {
+                    el.classList.add('revealed');
+                    revealObserver.unobserve(el);
+                    return;
+                }
+                el.classList.add('revealed');
+                revealObserver.unobserve(el);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        var thankYouIdx = 0;
+        var thankYouObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                var delay = REDUCED_MOTION ? 0 : (thankYouIdx * 300);
+                thankYouIdx++;
+                setTimeout(function() { el.classList.add('revealed'); }, delay);
+                thankYouObserver.unobserve(el);
+            });
+        }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+
+        var spotlightObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) entry.target.classList.add('spotlight');
+                else entry.target.classList.remove('spotlight');
+            });
+        }, { threshold: 0.5 });
+
+        // ═══ CLEANROOM ANIMATION ═══
+
+        var cleanroomAnimated = false;
+        var cleanroomObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting || cleanroomAnimated) return;
+                cleanroomAnimated = true;
+                cleanroomObserver.unobserve(entry.target);
+                animateCleanroom();
+            });
+        }, { threshold: 0.2 });
+
+        function animateCleanroom() {
+            var diagram = document.getElementById('cleanroomDiagram');
+            if (!diagram) return;
+            var panels = diagram.querySelectorAll('.cleanroom-panel');
+            var baseDelay = REDUCED_MOTION ? 0 : 200;
+            var stepDelay = REDUCED_MOTION ? 0 : 400;
+            var fastStepDelay = REDUCED_MOTION ? 0 : 120;
+
+            panels.forEach(function(panel, panelIdx) {
+                var steps = panel.querySelectorAll('.cr-step');
+                var arrows = panel.querySelectorAll('.cr-arrow');
+                var duration = panel.querySelector('.cr-duration');
+                var isNew = panel.classList.contains('panel-new');
+                var panelOffset = isNew ? (baseDelay + steps.length * stepDelay + arrows.length * (stepDelay / 2) + 600) : 0;
+                var currentDelay = panelOffset + baseDelay;
+                var sd = isNew ? fastStepDelay : stepDelay;
+
+                var allEls = panel.querySelectorAll('.cr-step, .cr-arrow');
+                allEls.forEach(function(el) {
+                    setTimeout(function() { el.classList.add('cr-visible'); }, currentDelay);
+                    currentDelay += el.classList.contains('cr-step') ? sd : sd / 2;
+                });
+
+                if (duration) {
+                    setTimeout(function() { duration.classList.add('cr-visible'); }, currentDelay + (isNew ? 100 : 400));
+                }
+            });
+        }
+
+        // ═══ COST ANIMATION ═══
+
+        var costAnimated = false;
+        var costObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting || costAnimated) return;
+                costAnimated = true;
+                costObserver.unobserve(entry.target);
+                animateCost();
+            });
+        }, { threshold: 0.15 });
+
+        function animateCost() {
+            var diagram = document.getElementById('costDiagram');
+            if (!diagram) return;
+            var rows = diagram.querySelectorAll('.cost-row');
+            var total = diagram.querySelector('.cost-total');
+            var vs = diagram.querySelector('.cost-vs');
+            var baseDelay = REDUCED_MOTION ? 0 : 150;
+
+            rows.forEach(function(row, i) {
+                setTimeout(function() {
+                    row.classList.add('cost-visible');
+                    var fill = row.querySelector('.cost-bar-fill');
+                    if (fill) {
+                        var targetW = fill.getAttribute('data-width');
+                        setTimeout(function() { fill.style.width = targetW + '%'; }, 50);
+                    }
+                }, i * baseDelay);
+            });
+
+            var totalDelay = rows.length * baseDelay + 300;
+            if (total) {
+                setTimeout(function() {
+                    total.classList.add('cost-visible');
+                    var fill = total.querySelector('.cost-bar-fill');
+                    if (fill) {
+                        var targetW = fill.getAttribute('data-width');
+                        setTimeout(function() { fill.style.width = targetW + '%'; }, 50);
+                    }
+                }, REDUCED_MOTION ? 0 : totalDelay);
+            }
+
+            if (vs) {
+                setTimeout(function() { vs.classList.add('cost-visible'); }, REDUCED_MOTION ? 0 : totalDelay + 500);
+            }
+        }
+
+        // ═══ PIPELINE ANIMATION ═══
+
+        var pipelineAnimated = false;
+        var pipelineObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting || pipelineAnimated) return;
+                pipelineAnimated = true;
+                pipelineObserver.unobserve(entry.target);
+                animatePipeline();
+            });
+        }, { threshold: 0.25 });
+
+        function animatePipeline() {
+            var diagram = document.getElementById('pipelineDiagram');
+            if (!diagram) return;
+            var stages = diagram.querySelectorAll('.pipe-stage');
+            var arrows = diagram.querySelectorAll('.pipe-arrow');
+            var delay = REDUCED_MOTION ? 0 : 250;
+
+            stages.forEach(function(stage, i) {
+                setTimeout(function() {
+                    stage.classList.add('pipe-active');
+                    if (arrows[i - 1]) arrows[i - 1].classList.add('pipe-active');
+                }, i * delay);
+            });
+        }
+
+        // ═══ WORD REVEAL ═══
+
+        function initWordReveal() {
+            var el = document.getElementById('closingReveal');
+            if (!el) return;
+            var text = el.textContent;
+            var words = text.split(/\s+/);
+            el.innerHTML = '';
+            words.forEach(function(word) {
+                var span = document.createElement('span');
+                span.className = 'word-span';
+                span.textContent = word;
+                el.appendChild(span);
+            });
+
+            var wordObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (!entry.isIntersecting) return;
+                    wordObserver.unobserve(entry.target);
+                    var spans = entry.target.querySelectorAll('.word-span');
+                    var d = REDUCED_MOTION ? 0 : 100;
+                    spans.forEach(function(s, i) {
+                        setTimeout(function() { s.classList.add('word-visible'); }, i * d);
+                    });
+                });
+            }, { threshold: 0.3 });
+            wordObserver.observe(el);
+        }
+
+        // ═══ INIT ═══
+
+        function init() {
+            chapterDots = Array.prototype.slice.call(document.querySelectorAll('.chapter-dot'));
+
+            chapterDots.forEach(function(dot) {
+                dot.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var target = document.querySelector(this.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            if (window.innerWidth > 768 && !REDUCED_MOTION && canvas && ctx) {
+                resizeCanvas();
+                initNetwork();
+                canvasActive = true;
+                requestAnimationFrame(drawNetwork);
+                window.addEventListener('resize', function() {
+                    resizeCanvas();
+                });
+            } else if (canvas) {
+                canvas.style.display = 'none';
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            document.querySelectorAll('.blog-body > p:not(.pullquote):not(.thank-you-line):not(.thank-you-stop):not(.word-reveal)').forEach(function(el) {
+                el.classList.add('scroll-reveal');
+                revealObserver.observe(el);
+            });
+
+            document.querySelectorAll('.blog-body > .blog-diagram').forEach(function(el) {
+                if (!el.id || (el.id !== 'cleanroomDiagram' && el.id !== 'costDiagram' && el.id !== 'pipelineDiagram')) {
+                    el.classList.add('scroll-reveal');
+                }
+                revealObserver.observe(el);
+            });
+
+            document.querySelectorAll('.blog-body > ul, .blog-body > ol').forEach(function(el) {
+                el.classList.add('scroll-reveal');
+                revealObserver.observe(el);
+            });
+
+            document.querySelectorAll('.thank-you-line').forEach(function(el) {
+                thankYouObserver.observe(el);
+            });
+
+            document.querySelectorAll('.thank-you-stop').forEach(function(el) {
+                thankYouObserver.observe(el);
+            });
+
+            document.querySelectorAll('.v-tl-event').forEach(function(el) {
+                revealObserver.observe(el);
+            });
+
+            document.querySelectorAll('.pullquote').forEach(function(el) {
+                spotlightObserver.observe(el);
+            });
+
+            var cleanroomDiag = document.getElementById('cleanroomDiagram');
+            if (cleanroomDiag) cleanroomObserver.observe(cleanroomDiag);
+
+            var costDiag = document.getElementById('costDiagram');
+            if (costDiag) costObserver.observe(costDiag);
+
+            var pipelineDiag = document.getElementById('pipelineDiagram');
+            if (pipelineDiag) pipelineObserver.observe(pipelineDiag);
+
+            initWordReveal();
+            updateScroll();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+    </script>
+
+
+</body></html>
