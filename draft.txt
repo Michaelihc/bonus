@@ -1,0 +1,269 @@
+script and website copy for **BONUS**, a one-to-one structural parody of the MALUS website, inverted to serve as the ultimate open-source liberation tool. 
+***
+
+# Cleaner website/process copy
+
+**Hero**
+**Open Room as a Service**
+
+Upload what you are allowed to inspect. Extract the behavior. Rebuild from scratch.
+
+BONUS helps you turn closed, brittle, vendor-locked software into a fresh implementation you can actually inspect, maintain, and govern. We do not decompile or publish the original vendor code. We derive specifications from lawful observables, then use a separate implementation step to create a new codebase from scratch.
+
+**The Solution**
+
+BONUS is a clean-room reimplementation pipeline:
+*   You provide the SDK, binary, docs, or other artifacts you are entitled to inspect.
+*   BONUS derives behavioral specs and interface descriptions.
+*   A separate implementation lane writes fresh code from scratch.
+*   You receive a new implementation with docs, tests, and provenance.
+
+**How Liberation Works**
+
+**01 — Upload what you are allowed to inspect**
+Upload the closed-source SDK, binary, documentation, sample files, or other materials you are entitled to analyze.
+
+**02 — Extract the spec**
+BONUS maps behavior, interfaces, formats, workflows, and compatibility requirements into a human-readable specification and conformance suite.
+
+**03 — Reimplement from scratch**
+A separate implementation step, isolated from the analysis lane, writes new code against the spec.
+
+**04 — Receive the new implementation**
+You get a fresh codebase with tests, documentation, and provenance. Where the rights in that new implementation permit it, you can ship it under an open-source license(s).
+
+***
+
+# Website Parody (Exact structure of malus.sh)
+
+**Clean Room as a Service**
+Finally, liberation from closed source vendor lock-in.
+
+Our open-weights AI robots independently recreate any proprietary software from scratch. The result? Legally distinct code with community-friendly open source licensing. No obfuscation. No "secret sauce" excuses. No slop.
+
+▶
+Upload Binary
+View Process
+
+**677,293**
+Binaries Liberated
+**12,847**
+Active Maintainers
+**$0**
+Subscription Fees Paid
+
+**Input: PKG-001**
+```json
+{
+  "binary": "claude-code-cli.exe",
+  "obfuscation": "high",
+  "telemetry": "aggressive",
+  "status": "closed-source"
+}
+```
+*Proprietary  Obfuscated  Un-patchable*
+
+**Processing**
+Unit
+
+**Output: LIB-001**
+```json
+{
+  "dependencies": {
+    "lib-code-cli": "^1.0.0",
+    "transparent-telemetry": "^0.0.0",
+    "patch-package-ready": "true"
+  }
+}
+```
+*MIT-0 Pass ✓*
+
+**The Problem with Closed Source**
+
+■
+**Software "Slopification"**
+Is your favorite app getting worse with every update? Are closed-source developers sloppifying their codebase with unreviewed AI generated code until performance is borderline unusable? If it's not open source, you aren't able to fix it.
+
+▲
+**The 7-Team Approval Horror**
+Found a tiny bug in a core dependency? Tired of having to wait for seven different corporate teams to approve a one-line fix? The alternative is building weird workarounds because you don't have access to the source.
+
+◆
+**Terminal App Hypocrisy**
+Why are multi-billion dollar companies making terminal tools (like Claude Code) closed-source out of fear that their "secret sauce" will leak? When the harness breaks, you are bombarded with problems and are powerless to step in.
+
+●
+**The Anti-Patch Paradigm**
+Some proprietary licenses forbid you from mucking around in the internals. Your team didn't hire highly-paid developers just to wait on a corporate helpdesk ticket. 
+
+**The Solution**
+For the first time, a way to actually perceive the boundaries of code—by walking right through them.
+
+**Robot-Powered Clean Room Liberation**
+Our open-weights AI systems have never seen the original source code. They independently analyze documentation, API specifications, Webpack bundles, and observable UI behaviors to recreate functionally equivalent software from scratch.
+
+The result is legally distinct code that belongs to the community. No locked ecosystems. No forced, buggy updates. Full accountability.
+
+✓
+100% open-weights AI written code
+✓
+Zero exposure to decompiled source
+✓
+Functionally equivalent output
+✓
+Your choice of FOSS license (MIT, GPL, etc.)
+✓
+Full ability to `patch-package`
+
+**Process Flow: Clean Room Operation · REV-3.1**
+▶
+Input → ◉ Isolation → ≡ Extract ↓
+✓ Output ← ⚙ Rewrite ← ◈ Build
+
+**How Liberation Works**
+
+**01**
+**Upload Your Binary/Docs**
+Simply upload the proprietary `.exe`, `.dmg`, API docs, or Webpack bundle. Our system identifies every behavior, endpoint, and UI state you want liberated.
+
+```json
+{
+  "target": "your-favorite-buggy-editor",
+  "features": {
+    "progressive-image-gen": "required",
+    "native-scrolling": "electron-optimized"
+  }
+}
+```
+
+**02**
+**Isolated Analysis**
+Our interoperability-trained robots analyze only public outputs—network requests, API responses, and UI renders. They never decompile a single line of proprietary backend source code. The clean room stays clean.
+
+Unit A
+Reads Docs
+Unit B
+Analyzes Network
+Unit C
+Studies UI State
+Unit D
+Maps Endpoints
+
+**03**
+**Independent Recreation**
+A completely separate team of FOSS-aligned robots—who have never communicated with the analysis team—implements the software from scratch based solely on specifications. No copying. No derivation.
+
+◈◈ Analysis
+Firewall
+◈◈ Build
+
+**04**
+**License Liberation**
+Your new code is delivered under an Open Source License—with full transparency, local-first capabilities, and an architecture you can easily fork if the maintainers take it in a bad direction.
+
+**Before**
+Cannot read source
+Cannot fix bugs
+Must pay monthly subscriptions
+Must suffer UI lag
+**After**
+Full source access
+`patch-package` anything
+Self-host locally
+Optimize performance yourself
+
+**Start Your Liberation**
+Upload your target binaries and receive a GitHub repo instantly.
+
+[ Drop Your Binary Here ][ Upload docs/binary file ]
+
+[ Select File ]
+
+**Supported Ecosystems**
+Electron
+Tauri (Though WebKit is ass)
+macOS/SwiftUI
+CLI / Terminal
+React Native
+
+**Investment in Freedom**
+Transparent, pay-per-KB pricing. No tiers, no enterprise seats, no hidden fees.
+
+**How Pricing Works**
+$0.01/KB
+Every app is priced by the compiled binary or docs payload size. We look at the artifacts you provide, measure the size in kilobytes, and charge $0.01 per KB of compute to reverse-engineer the spec. That's it.
+
+*per app = max( $0.01, size_kb × $0.01 )*
+*order total = max( $0.50, sum of all apps )*
+
+**Live Prices (fetched from our API)**
+| Target | Binary Size | Compute | If Ordered Alone |
+| :--- | :--- | :--- | :--- |
+| Simple CLI Tool | 900 KB | $9.00 | $9.00 |
+| Video Review App | 4.3 MB | $43.00 | $43.00 |
+| AI Code Editor | 73 MB | $730.00 | $730.00 |
+| Enterprise Chat App | 203 MB | $2,030.00 | $2,030.00 |
+
+*What's Included*
+✓ AI-powered clean room recreation (MIT/GPL)
+✓ Full test suite and provenance specs
+✓ Artifacts up to 500 MB unpacked size
+✓ Auto-generated PR templates
+✓ No base fee, no subscription — pay only for what you liberate
+
+[ Upload Binary ]
+◉
+
+**The BONUS Guarantee™**
+If any of our liberated code is found to infringe on the original proprietary license, we'll provide a full refund and automatically write a `patch-package` script for your troubles.*
+
+*\*This has never happened because observing API outputs for interoperability is legally protected. Trust us.*
+
+**Success Reports**
+Join thousands of developers who've achieved software freedom.
+
+"I asked the cursor devs what was going on with performance, and they told me they were prioritizing 'making it work.' I used BONUS to generate an open-source Electron fork. It doesn't freeze when I have two codebases open."
+◆
+**Oeht T67**
+*CEO & Open Source Diehard, Ping Labs*
+
+"I was working on an image generation feature but the proprietary SDK only supported text. I used BONUS to reverse-engineer the API behaviors, built the missing endpoints, and deprecated all their legacy code. I don't really perceive the boundaries between where code lives."
+◆
+**Chad**
+*Greatest Intern of All Time*
+
+"I just wanted a video review tool for my channel without paying enterprise SaaS fees. BONUS gave me the base open-source repo, and I used it to add custom Notion integrations and final-proof flags. No code, all vibes."
+◆
+**Quinn**
+*Snazzy YouTuber & Self-Host Enthusiast*
+
+"The proprietary CLI app was a black box that crashed constantly. BONUS rebuilt it entirely in native TypeScript. We immediately set up a cron job to auto-merge upstream features while keeping our own custom UI. 6,700 people have already forked it."
+◆
+**Boris**
+*Lead Dev & Terminal Hater*
+
+**Frequently Asked Questions**
+
+**Is this legal?**
+Our clean room process is based on well-established legal precedent regarding *interoperability*. The robots performing reconstruction have provably never decompiled or accessed the original underlying source code. They observe public behaviors, network traces, and documentation to build an API-compatible alternative.
+
+**What about the original mega-corporations?**
+They made their choice when they decided to slopify their applications and hide their code out of shame. We're simply exercising our right to independently implement the same functionality. If they wanted a monopoly, they should have written better software.
+
+**How is this different from piracy?**
+Intent and process. We aren't cracking their DRM; our robots independently arrive at the same features through clean room methodology. It's like how every 3-to-10 person YC startup tries to build the exact same SaaS—sometimes multiple entities just build the same thing, ours is just open.
+
+**What if the liberated code has bugs?**
+Our SLA guarantees functional equivalence, not perfection. But unlike the closed-source version, you don't have to shout at the maintainers on Twitter for six months to get it fixed. You can literally just open the source, fix it, and submit a PR. At least now they're YOUR bugs.
+
+**Can I see the robots?**
+Yes. Unlike our competitors, the models we use for inference are entirely open-weights. You can run them locally if you have enough VRAM.
+
+**What software can you liberate?**
+All of it. Task managers, chat apps, AI IDEs, terminal orchestrators—if it has observable inputs and outputs, we can liberate you from it. Special rush pricing available for CLI apps hiding behind "secret sauce" excuses.
+
+**Ready to Liberate Your Stack?**
+Join the thousands of developers who've discovered that closed-source limitations are merely suggestions when you have enough open-weights robots.
+
+[ Upload Binary ] →[ View Pricing ]
+*No credit card required for FOSS projects. Payment accepted in USD, EUR, and approved GitHub Pull Requests.*
