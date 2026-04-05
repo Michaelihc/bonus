@@ -1275,3 +1275,324 @@ code {
     font-size: 0.9em;
     color: var(--accent-green);
 }
+
+/* TESTIMONIALS SECTION */
+.testimonials {
+    padding: 6rem 0;
+    background: var(--bg-floor);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.testimonial-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dark);
+    padding: 2rem;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 16px rgba(0, 255, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.testimonial-content {
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-content p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-dark);
+}
+
+.author-avatar {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-inset);
+    border: 1px solid var(--accent-green);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: var(--accent-green);
+    flex-shrink: 0;
+}
+
+.author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.author-info strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.author-info span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.author-info small {
+    font-size: 0.75rem;
+    color: var(--text-label);
+}
+
+/* COMPARISON SECTION */
+.comparison-section {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dark);
+    border-radius: 2px;
+}
+
+.comparison-section-standalone {
+    padding: 6rem 0;
+    background: var(--bg-floor);
+}
+
+.comparison-section-standalone .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.comparison-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.comparison-column h4 {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.comparison-column ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.comparison-column li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.comparison-column li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+}
+
+/* SUPPORTED FORMATS */
+.supported-formats {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.supported-formats h4 {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.format-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.format-badge {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.format-badge:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+/* ECOSYSTEMS SECTION */
+.ecosystems-section {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.ecosystems-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.ecosystems-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.ecosystem-badge {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-mid);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.ecosystem-badge:hover {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
+}
+
+.ecosystem-badge small {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* LOGOS SECTION */
+.logos-section {
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.logos-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.logo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.company-logo {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dark);
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: 'Monaco', monospace;
+}
+
+/* GUARANTEE SECTION */
+.guarantee-section {
+    padding: 4rem 0;
+    background: var(--bg-base);
+}
+
+.guarantee-box {
+    background: var(--bg-panel);
+    border: 2px solid var(--accent-green);
+    padding: 2.5rem;
+    border-radius: 2px;
+    text-align: center;
+    box-shadow: 0 0 24px rgba(0, 255, 0, 0.2);
+}
+
+.guarantee-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-green);
+    margin-bottom: 1rem;
+}
+
+.guarantee-box p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.guarantee-footnote {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+/* RESPONSIVE - TESTIMONIALS */
+@media (max-width: 968px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .ecosystems-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ecosystem-badge {
+        text-align: center;
+    }
+}

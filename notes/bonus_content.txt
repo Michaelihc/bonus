@@ -234,7 +234,7 @@ Join thousands of developers who've achieved software freedom.
 
 "I just wanted a video review tool for my channel without paying enterprise SaaS fees. BONUS gave me the base open-source repo, and I used it to add custom Notion integrations and final-proof flags. No code, all vibes."
 ◆
-**Quinn**
+**Quick**
 *Snazzy YouTuber & Self-Host Enthusiast*
 
 "The proprietary CLI app was a black box that crashed constantly. BONUS rebuilt it entirely in native TypeScript. We immediately set up a cron job to auto-merge upstream features while keeping our own custom UI. 6,700 people have already forked it."

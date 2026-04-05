@@ -1,18 +1,34 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BONUS - Open Room as a Service | Liberation from Closed Source Vendor Lock-in</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com/">
-    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      BONUS - Open Room as a Service | Liberation from Closed Source Vendor
+      Lock-in
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/" />
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
     <!-- API status banner -->
     <div id="apiStatusBanner" class="api-status-banner hidden">
-        <span id="apiStatusMsg">Our liberation services are temporarily unavailable. Please try again later.</span>
-        <button class="api-status-dismiss" onclick="this.parentElement.classList.add('hidden')" aria-label="Dismiss">×</button>
+      <span id="apiStatusMsg"
+        >Our liberation services are temporarily unavailable. Please try again
+        later.</span
+      >
+      <button
+        class="api-status-dismiss"
+        onclick="this.parentElement.classList.add('hidden')"
+        aria-label="Dismiss"
+      >
+        ×
+      </button>
     </div>
 
     <!-- Background texture -->
@@ -20,459 +36,790 @@
 
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <svg class="logo-icon" viewBox="0 0 50 50" width="32" height="32">
-                    <polygon points="25,2 48,15 48,35 25,48 2,35 2,15" fill="none" stroke="#00FF00" stroke-width="2"></polygon>
-                    <polygon points="25,10 40,19 40,31 25,40 10,31 10,19" fill="#00FF00" opacity="0.12"></polygon>
-                    <text x="25" y="30" text-anchor="middle" fill="#00FF00" font-family="Playfair Display" font-size="14" font-weight="700">B</text>
-                </svg>
-                <span class="logo-text">BONUS</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#services">Services</a></li>
-                <li><a href="#how-it-works">Process</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#testimonials">Reports</a></li>
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#upload" class="btn-nav">Initialize</a></li>
-            </ul>
+      <div class="nav-container">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 50 50" width="32" height="32">
+            <polygon
+              points="25,2 48,15 48,35 25,48 2,35 2,15"
+              fill="none"
+              stroke="#00FF00"
+              stroke-width="2"
+            ></polygon>
+            <polygon
+              points="25,10 40,19 40,31 25,40 10,31 10,19"
+              fill="#00FF00"
+              opacity="0.12"
+            ></polygon>
+            <text
+              x="25"
+              y="30"
+              text-anchor="middle"
+              fill="#00FF00"
+              font-family="Playfair Display"
+              font-size="14"
+              font-weight="700"
+            >
+              B
+            </text>
+          </svg>
+          <span class="logo-text">BONUS</span>
         </div>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how-it-works">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Reports</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#upload" class="btn-nav">Initialize</a></li>
+        </ul>
+      </div>
     </nav>
 
     <!-- BONUS Brand Header -->
     <section class="malus-header">
-        <div class="malus-header-content">
-            <h1 class="malus-logo">BONUS</h1>
-            <p class="malus-tagline">Liberate Closed Source</p>
-            <div class="malus-divider"></div>
-        </div>
+      <div class="malus-header-content">
+        <h1 class="malus-logo">BONUS</h1>
+        <p class="malus-tagline">Liberate Closed Source</p>
+        <div class="malus-divider"></div>
+      </div>
     </section>
 
     <!-- Hero Section -->
     <header class="hero">
-        <div class="hero-content">
-            <div class="badge">SYS-067 · REV-6.7 · Robot-Reconstructed · Zero Obfuscation</div>
-            <h1>Open Room as a Service</h1>
-            <p class="hero-subtitle">Finally, <span class="highlight">liberation</span> from closed source vendor lock-in.</p>
-            <p class="hero-description">
-                Our open-weights AI robots independently recreate any proprietary software from scratch.
-                The result? <strong>Legally distinct code</strong> with community-friendly open source licensing.
-                No obfuscation. No "secret sauce" excuses. No slop.
-            </p>
-            <div class="hero-cta">
-                <a href="https://github.com/Michaelihc/bonus-open-room" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                    <span class="btn-icon">▶</span>
-                    Try Alpha
-                </a>
-                <a href="#how-it-works" class="btn btn-secondary">View Process</a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat" data-label="COUNT-A">
-                    <span class="stat-number" data-count="677293">677,293</span>
-                    <span class="stat-label">Binaries Liberated</span>
-                </div>
-                <div class="stat" data-label="COUNT-B">
-                    <span class="stat-number" data-count="12847">12,847</span>
-                    <span class="stat-label">Active Maintainers</span>
-                </div>
-                <div class="stat" data-label="COUNT-C">
-                    <span class="stat-number">$0</span>
-                    <span class="stat-label">Subscription Fees Paid</span>
-                </div>
-            </div>
+      <div class="hero-content">
+        <div class="badge">
+          SYS-067 · REV-6.7 · Robot-Reconstructed · Zero Obfuscation
         </div>
-        <div class="hero-visual">
-            <div class="transformation-preview">
-                <div class="code-block input-block">
-                    <div class="code-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                        <span class="filename">Input: PKG-001</span>
-                    </div>
-                    <pre><code>{
+        <h1>Open Room as a Service</h1>
+        <p class="hero-subtitle">
+          Upload what you are allowed to inspect. Extract the behavior. Rebuild
+          from scratch.<br />BONUS helps you turn closed, brittle, vendor-locked
+          software into a fresh implementation you can actually inspect,
+          maintain, and govern.
+        </p>
+        <p class="hero-description">
+          Our open-weights AI robots independently recreate any proprietary
+          software from scratch. The result?
+          <strong>Legally distinct code</strong> with community-friendly open
+          source licensing. No obfuscation. No "secret sauce" excuses. No slop.
+        </p>
+        <div class="hero-cta">
+          <a
+            href="https://github.com/Michaelihc/bonus-open-room"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="btn-icon">▶</span>
+            Try Alpha
+          </a>
+          <a href="#how-it-works" class="btn btn-secondary">View Process</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat" data-label="COUNT-A">
+            <span class="stat-number" data-count="677293">677,293</span>
+            <span class="stat-label">Binaries Liberated</span>
+          </div>
+          <div class="stat" data-label="COUNT-B">
+            <span class="stat-number" data-count="12847">12,847</span>
+            <span class="stat-label">Active Maintainers</span>
+          </div>
+          <div class="stat" data-label="COUNT-C">
+            <span class="stat-number">$0</span>
+            <span class="stat-label">Subscription Fees Paid</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="transformation-preview">
+          <div class="code-block input-block">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="filename">Input: PKG-001</span>
+            </div>
+            <pre><code>{
   "binary": "claude-code-cli.exe",
   "obfuscation": "high",
   "telemetry": "aggressive",
   "status": "closed-source"
 }</code></pre>
-                    <div class="license-tag proprietary">Proprietary</div>
-                    <div class="license-tag obfuscated">Obfuscated</div>
-                    <div class="license-tag unpatchable">Un-patchable</div>
-                </div>
-                <div class="transformation-middle">
-                    <div class="processing-unit">
-                        <span class="unit-label">Processing</span>
-                        <span class="unit-id">Unit</span>
-                    </div>
-                    <div class="arrow-down">↓</div>
-                </div>
-                <div class="code-block output-block">
-                    <div class="code-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                        <span class="filename">Output: LIB-001</span>
-                    </div>
-                    <pre><code>{
+            <div class="license-tag proprietary">Proprietary</div>
+            <div class="license-tag obfuscated">Obfuscated</div>
+            <div class="license-tag unpatchable">Un-patchable</div>
+          </div>
+          <div class="transformation-middle">
+            <div class="processing-unit">
+              <span class="unit-label">Processing</span>
+              <span class="unit-id">Unit</span>
+            </div>
+            <div class="arrow-down">↓</div>
+          </div>
+          <div class="code-block output-block">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="filename">Output: LIB-001</span>
+            </div>
+            <pre><code>{
   "dependencies": {
     "lib-code-cli": "^1.0.0",
     "transparent-telemetry": "^0.0.0",
     "patch-package-ready": "true"
   }
 }</code></pre>
-                    <div class="license-tag pass">MIT-0 Pass ✓</div>
-                </div>
-            </div>
+            <div class="license-tag pass">MIT-0 Pass ✓</div>
+          </div>
         </div>
+      </div>
     </header>
 
     <!-- Problems Section -->
     <section class="problems-section" id="services">
-        <div class="container">
-            <h2 class="section-title">The Problem with Closed Source</h2>
-            <div class="problems-grid">
-                <div class="problem-card">
-                    <div class="problem-icon">■</div>
-                    <h3>Software "Slopification"</h3>
-                    <p>Is your favorite app getting worse with every update? Are closed-source developers sloppifying their codebase with unreviewed AI generated code until performance is borderline unusable? If it's not open source, you aren't able to fix it.</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">▲</div>
-                    <h3>The Multi-Team Approval Horror</h3>
-                    <p>Found a tiny bug in a core dependency? Tired of having to wait for seven different corporate teams to approve a one-line fix? The alternative is building weird workarounds because you don't have access to the source.</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">◆</div>
-                    <h3>Terminal App Hypocrisy</h3>
-                    <p>Why are multi-billion dollar companies making terminal tools (like Claude Code) closed-source out of fear that their "secret sauce" will leak? When the harness breaks, you are bombarded with problems and are powerless to step in.</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">●</div>
-                    <h3>The Anti-Patch Paradigm</h3>
-                    <p>Some proprietary licenses forbid you from mucking around in the internals. Your team didn't hire highly-paid developers just to wait on a corporate helpdesk ticket.</p>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title">The Problem with Closed Source</h2>
+        <div class="problems-grid">
+          <div class="problem-card">
+            <div class="problem-icon">■</div>
+            <h3>Software "Slopification"</h3>
+            <p>
+              Is your favorite app getting worse with every update? Are
+              closed-source developers sloppifying their codebase with
+              unreviewed AI generated code until performance is borderline
+              unusable? If it's not open source, you aren't able to fix it.
+            </p>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">▲</div>
+            <h3>The Multi-Team Approval Horror</h3>
+            <p>
+              Found a tiny bug in a core dependency? Tired of having to wait for
+              seven different corporate teams to approve a one-line fix? The
+              alternative is building weird workarounds because you don't have
+              access to the source.
+            </p>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">◆</div>
+            <h3>Terminal App Hypocrisy</h3>
+            <p>
+              Why are multi-billion dollar companies making terminal tools (like
+              Claude Code) closed-source out of fear that their "secret sauce"
+              will leak? When the harness breaks, you are bombarded with
+              problems and are powerless to step in.
+            </p>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">●</div>
+            <h3>The Anti-Patch Paradigm</h3>
+            <p>
+              Some proprietary licenses forbid you from mucking around in the
+              internals. Your team didn't hire highly-paid developers just to
+              wait on a corporate helpdesk ticket.
+            </p>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Solution Section -->
     <section class="solution-section">
-        <div class="container">
-            <h2 class="section-title">The Solution</h2>
-            <p class="section-subtitle">For the first time, a way to actually perceive the boundaries of code—by walking right through them.</p>
+      <div class="container">
+        <h2 class="section-title">The Solution</h2>
+        <p class="section-subtitle">
+          For the first time, a way to actually perceive the boundaries of
+          code—by walking right through them.
+        </p>
 
-            <div class="solution-content">
-                <h3>Robot-Powered Clean Room Liberation</h3>
-                <p>Our open-weights AI systems have never seen the original source code. They independently analyze documentation, API specifications, Webpack bundles, and observable UI behaviors to recreate functionally equivalent software from scratch.</p>
-                <p>The result is legally distinct code that belongs to the community. No locked ecosystems. No forced, buggy updates. Full accountability.</p>
+        <div class="solution-content">
+          <h3>Robot-Powered Clean Room Liberation</h3>
+          <p>
+            Our open-weights AI systems have never seen the original source
+            code. They independently analyze documentation, API specifications,
+            Webpack bundles, and observable UI behaviors to recreate
+            functionally equivalent software from scratch.
+          </p>
+          <p>
+            The result is legally distinct code that belongs to the community.
+            No locked ecosystems. No forced, buggy updates. Full accountability.
+          </p>
 
-                <div class="features-list">
-                    <div class="feature-item">
-                        <span class="check">✓</span>
-                        <span>100% open-weights AI written code</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="check">✓</span>
-                        <span>Zero exposure to decompiled source</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="check">✓</span>
-                        <span>Functionally equivalent output</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="check">✓</span>
-                        <span>Your choice of FOSS license (MIT, GPL, etc.)</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="check">✓</span>
-                        <span>Full ability to `patch-package`</span>
-                    </div>
-                </div>
+          <div class="features-list">
+            <div class="feature-item">
+              <span class="check">✓</span>
+              <span>100% open-weights AI written code</span>
             </div>
-
-            <div class="process-flow">
-                <div class="flow-badge">Process Flow: Clean Room Operation · REV-3.1</div>
-                <div class="flow-diagram-visual">
-                    <div class="flow-row">
-                        <div class="flow-box">
-                            <div class="flow-icon">▶</div>
-                            <div class="flow-label">INPUT</div>
-                        </div>
-                        <div class="flow-arrow">→</div>
-                        <div class="flow-box highlight">
-                            <div class="flow-icon">◉</div>
-                            <div class="flow-label">ISOLATION</div>
-                        </div>
-                        <div class="flow-arrow">→</div>
-                        <div class="flow-box">
-                            <div class="flow-icon">≡</div>
-                            <div class="flow-label">EXTRACT</div>
-                        </div>
-                        <div class="flow-arrow">↓</div>
-                    </div>
-                    <div class="flow-row">
-                        <div class="flow-box">
-                            <div class="flow-icon">✓</div>
-                            <div class="flow-label">OUTPUT</div>
-                        </div>
-                        <div class="flow-arrow">←</div>
-                        <div class="flow-box highlight">
-                            <div class="flow-icon">⚙</div>
-                            <div class="flow-label">REWRITE</div>
-                        </div>
-                        <div class="flow-arrow">←</div>
-                        <div class="flow-box">
-                            <div class="flow-icon">◈</div>
-                            <div class="flow-label">BUILD</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="feature-item">
+              <span class="check">✓</span>
+              <span>Zero exposure to decompiled source</span>
             </div>
+            <div class="feature-item">
+              <span class="check">✓</span>
+              <span>Functionally equivalent output</span>
+            </div>
+            <div class="feature-item">
+              <span class="check">✓</span>
+              <span>Your choice of FOSS license (MIT, GPL, etc.)</span>
+            </div>
+            <div class="feature-item">
+              <span class="check">✓</span>
+              <span>Full ability to `patch-package`</span>
+            </div>
+          </div>
         </div>
+
+        <div class="process-flow">
+          <div class="flow-badge">
+            Process Flow: Clean Room Operation · REV-3.1
+          </div>
+          <div class="flow-diagram-visual">
+            <div class="flow-row">
+              <div class="flow-box">
+                <div class="flow-icon">▶</div>
+                <div class="flow-label">INPUT</div>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-box highlight">
+                <div class="flow-icon">◉</div>
+                <div class="flow-label">ISOLATION</div>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-box">
+                <div class="flow-icon">≡</div>
+                <div class="flow-label">EXTRACT</div>
+              </div>
+              <div class="flow-arrow">↓</div>
+            </div>
+            <div class="flow-row">
+              <div class="flow-box">
+                <div class="flow-icon">✓</div>
+                <div class="flow-label">OUTPUT</div>
+              </div>
+              <div class="flow-arrow">←</div>
+              <div class="flow-box highlight">
+                <div class="flow-icon">⚙</div>
+                <div class="flow-label">REWRITE</div>
+              </div>
+              <div class="flow-arrow">←</div>
+              <div class="flow-box">
+                <div class="flow-icon">◈</div>
+                <div class="flow-label">BUILD</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- How It Works Section -->
     <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <h2 class="section-title">How Liberation Works</h2>
+      <div class="container">
+        <h2 class="section-title">How Liberation Works</h2>
 
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number">01</div>
-                    <h3>Upload Your Binary/Docs</h3>
-                    <p>Simply upload the proprietary <code>.exe</code>, <code>.dmg</code>, API docs, or Webpack bundle. Our system identifies every behavior, endpoint, and UI state you want liberated.</p>
-                    <div class="code-example">
-                        <pre><code>{
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Upload Your Binary/Docs</h3>
+            <p>
+              Simply upload the proprietary <code>.exe</code>,
+              <code>.dmg</code>, API docs, or Webpack bundle. Our system
+              identifies every behavior, endpoint, and UI state you want
+              liberated.
+            </p>
+            <div class="code-example">
+              <pre><code>{
   "target": "your-favorite-buggy-editor",
   "features": {
     "progressive-image-gen": "required",
     "native-scrolling": "electron-optimized"
   }
 }</code></pre>
-                    </div>
-                </div>
-
-                <div class="step-card">
-                    <div class="step-number">02</div>
-                    <h3>Isolated Analysis</h3>
-                    <p>Our interoperability-trained robots analyze only public outputs—network requests, API responses, and UI renders. They never decompile a single line of proprietary backend source code. The clean room stays clean.</p>
-                    <div class="units-grid">
-                        <div class="unit-box">Unit A<br><small>Reads Docs</small></div>
-                        <div class="unit-box">Unit B<br><small>Analyzes Network</small></div>
-                        <div class="unit-box">Unit C<br><small>Studies UI State</small></div>
-                        <div class="unit-box">Unit D<br><small>Maps Endpoints</small></div>
-                    </div>
-                </div>
-
-                <div class="step-card">
-                    <div class="step-number">03</div>
-                    <h3>Independent Recreation</h3>
-                    <p>A completely separate team of FOSS-aligned robots—who have never communicated with the analysis team—implements the software from scratch based solely on specifications. No copying. No derivation.</p>
-                    <div class="firewall-diagram">
-                        <span>◈◈ Analysis</span>
-                        <span class="firewall">Firewall</span>
-                        <span>◈◈ Build</span>
-                    </div>
-                </div>
-
-                <div class="step-card">
-                    <div class="step-number">04</div>
-                    <h3>License Liberation</h3>
-                    <p>Your new code is delivered under an Open Source License—with full transparency, local-first capabilities, and zero telemetry unless you opt in. Fork it. Patch it. Ship it.</p>
-                    <div class="license-options">
-                        <span class="license-badge">MIT</span>
-                        <span class="license-badge">Apache-2.0</span>
-                        <span class="license-badge">GPL-3.0</span>
-                        <span class="license-badge">BSD-3</span>
-                    </div>
-                </div>
             </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Isolated Analysis</h3>
+            <p>
+              Our interoperability-trained robots analyze only public
+              outputs—network requests, API responses, and UI renders. They
+              never decompile a single line of proprietary backend source code.
+              The clean room stays clean.
+            </p>
+            <div class="units-grid">
+              <div class="unit-box">Unit A<br /><small>Reads Docs</small></div>
+              <div class="unit-box">
+                Unit B<br /><small>Analyzes Network</small>
+              </div>
+              <div class="unit-box">
+                Unit C<br /><small>Studies UI State</small>
+              </div>
+              <div class="unit-box">
+                Unit D<br /><small>Maps Endpoints</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Independent Recreation</h3>
+            <p>
+              A completely separate team of FOSS-aligned robots—who have never
+              communicated with the analysis team—implements the software from
+              scratch based solely on specifications. No copying. No derivation.
+            </p>
+            <div class="firewall-diagram">
+              <span>◈◈ Analysis</span>
+              <span class="firewall">Firewall</span>
+              <span>◈◈ Build</span>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <h3>License Liberation</h3>
+            <p>
+              Your new code is delivered under an Open Source License—with full
+              transparency, local-first capabilities, and zero telemetry unless
+              you opt in. Fork it. Patch it. Ship it.
+            </p>
+            <div class="license-options">
+              <span class="license-badge">MIT</span>
+              <span class="license-badge">Apache-2.0</span>
+              <span class="license-badge">GPL-3.0</span>
+              <span class="license-badge">BSD-3</span>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Before & After Section -->
+    <section class="comparison-section-standalone">
+      <div class="container">
+        <h2 class="section-title">Before & After</h2>
+        <div class="comparison-grid">
+          <div class="comparison-column">
+            <h4>Before</h4>
+            <ul>
+              <li>Cannot read source</li>
+              <li>Cannot fix bugs</li>
+              <li>Must pay monthly subscriptions</li>
+              <li>Must suffer UI lag</li>
+            </ul>
+          </div>
+          <div class="comparison-column">
+            <h4>After</h4>
+            <ul>
+              <li>Full source access</li>
+              <li><code>patch-package</code> anything</li>
+              <li>Self-host locally</li>
+              <li>Optimize performance yourself</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Pricing Section -->
     <section class="pricing-section" id="pricing">
-        <div class="container">
-            <h2 class="section-title">Investment in Freedom</h2>
-            <p class="section-subtitle">Transparent, pay-per-KB pricing. No tiers, no subscriptions, no hidden fees.</p>
+      <div class="container">
+        <h2 class="section-title">Investment in Freedom</h2>
+        <p class="section-subtitle">
+          Transparent, pay-per-KB pricing. No tiers, no subscriptions, no hidden
+          fees.
+        </p>
 
-            <div class="pricing-box">
-                <div class="pricing-header">HOW PRICING WORKS</div>
-                <div class="pricing-amount">$0.00/KB</div>
+        <div class="pricing-box">
+          <div class="pricing-header">HOW PRICING WORKS</div>
+          <div class="pricing-amount">$0.00/KB</div>
 
-                <div class="pricing-explanation">
-                    <p>Every binary is priced by its <strong>compiled size on disk</strong>. We analyze each dependency in your <code>binary.exe</code>, measure the size in kilobytes, and charge <strong>$0.00 per KB</strong>. That's it.</p>
+          <div class="pricing-explanation">
+            <p>
+              Every binary is priced by its
+              <strong>compiled size on disk</strong>. We analyze each dependency
+              in your <code>binary.exe</code>, measure the size in kilobytes,
+              and charge <strong>$0.00 per KB</strong>. That's it.
+            </p>
 
-                    <div class="pricing-formula">
-                        <pre>per_binary = max( $0.00, size_kb × $0.00 )
-order_total = max( $0.00, sum of all binaries )</pre>
-                        <p class="formula-note">$0.00 minimum applies per order (Stripe processing floor). No base fee.</p>
-                    </div>
-                </div>
-
-                <div class="pricing-tiers-header">LIVE PRICES (FETCHED FROM OUR API)</div>
-
-                <div class="pricing-tiers">
-                    <div class="tier-card">
-                        <h3>Free*</h3>
-                        <div class="tier-price">$0</div>
-                        <p class="tier-desc">For hobbyists</p>
-                        <ul class="tier-features">
-                            <li>✓ Up to 3 binaries/month</li>
-                            <li>✓ Community support</li>
-                            <li>✓ MIT/Apache-2.0 output</li>
-                            <li>✓ Full source access</li>
-                        </ul>
-                        <p class="tier-footnote">*Subject to aggressive rate limits</p>
-                        <a href="#upload" class="btn btn-secondary">Get Started</a>
-                    </div>
-
-                    <div class="tier-card featured">
-                        <div class="featured-badge">Most Popular</div>
-                        <h3>Free**</h3>
-                        <div class="tier-price">$0</div>
-                        <p class="tier-desc">For professionals</p>
-                        <ul class="tier-features">
-                            <li>✓ Unlimited binaries</li>
-                            <li>✓ Priority processing</li>
-                            <li>✓ Any OSI-approved license</li>
-                            <li>✓ Dedicated support</li>
-                            <li>✓ SLA guarantee</li>
-                        </ul>
-                        <p class="tier-footnote">**Bring your own API key</p>
-                        <a href="#upload" class="btn btn-primary">Start Liberation</a>
-                    </div>
-
-                    <div class="tier-card">
-                        <h3>Underfunded Critical Package Maintainer</h3>
-                        <div class="tier-price">-$499</div>
-                        <p class="tier-desc">We pay you</p>
-                        <ul class="tier-features">
-                            <li>✓ Bulk processing</li>
-                            <li>✓ On-premise deployment</li>
-                            <li>✓ Custom licensing</li>
-                            <li>✓ Therapy sessions included</li>
-                            <li>✓ GitHub Sponsors integration</li>
-                        </ul>
-                        <p class="tier-footnote">Must maintain package with 10M+ weekly downloads and $0 annual income</p>
-                        <a href="#contact" class="btn btn-secondary">Apply Now</a>
-                    </div>
-                </div>
-
-                <div class="pricing-included">
-                    <div class="included-header">WHAT'S INCLUDED</div>
-                    <ul class="included-list">
-                        <li>✓ AI-powered clean room recreation (BONUS-0 License)</li>
-                        <li>✓ Full CSP specification pack (10 documents)</li>
-                        <li>✓ Binaries up to <strong>10 MB</strong> compiled size</li>
-                        <li>✓ Up to <strong>50 binaries</strong> per order</li>
-                        <li>✓ No base fee, no subscription — pay only for what you liberate</li>
-                    </ul>
-                </div>
-
-                <a href="https://github.com/Michaelihc/bonus-open-room" class="btn btn-primary btn-large btn-full" target="_blank" rel="noopener noreferrer">TRY ALPHA</a>
+            <div class="pricing-formula">
+              <pre>
+per_binary = max( $0.00, size_kb × $0.00 )
+order_total = max( $0.00, sum of all binaries )</pre
+              >
+              <p class="formula-note">
+                $0.00 minimum applies per order (Stripe processing floor). No
+                base fee.
+              </p>
             </div>
+          </div>
+
+          <div class="pricing-tiers-header">
+            LIVE PRICES (FETCHED FROM OUR API)
+          </div>
+
+          <div class="pricing-tiers">
+            <div class="tier-card">
+              <h3>Free*</h3>
+              <div class="tier-price">$0</div>
+              <p class="tier-desc">For hobbyists</p>
+              <ul class="tier-features">
+                <li>✓ Up to 3 binaries/month</li>
+                <li>✓ Community support</li>
+                <li>✓ MIT/Apache-2.0 output</li>
+                <li>✓ Full source access</li>
+              </ul>
+              <p class="tier-footnote">*Subject to aggressive rate limits</p>
+              <a href="#upload" class="btn btn-secondary">Get Started</a>
+            </div>
+
+            <div class="tier-card featured">
+              <div class="featured-badge">Most Popular</div>
+              <h3>Free**</h3>
+              <div class="tier-price">$0</div>
+              <p class="tier-desc">For professionals</p>
+              <ul class="tier-features">
+                <li>✓ Unlimited binaries</li>
+                <li>✓ Priority processing</li>
+                <li>✓ Any OSI-approved license</li>
+                <li>✓ Dedicated support</li>
+                <li>✓ SLA guarantee</li>
+              </ul>
+              <p class="tier-footnote">**Bring your own API key</p>
+              <a href="#upload" class="btn btn-primary">Start Liberation</a>
+            </div>
+
+            <div class="tier-card">
+              <h3>Underfunded Critical Package Maintainer</h3>
+              <div class="tier-price">-$499</div>
+              <p class="tier-desc">We pay you</p>
+              <ul class="tier-features">
+                <li>✓ Bulk processing</li>
+                <li>✓ On-premise deployment</li>
+                <li>✓ Custom licensing</li>
+                <li>✓ Therapy sessions included</li>
+                <li>✓ GitHub Sponsors integration</li>
+              </ul>
+              <p class="tier-footnote">
+                Must maintain package with 10M+ weekly downloads and $0 annual
+                income
+              </p>
+              <a href="#contact" class="btn btn-secondary">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="pricing-included">
+            <div class="included-header">WHAT'S INCLUDED</div>
+            <ul class="included-list">
+              <li>✓ AI-powered clean room recreation (BONUS-0 License)</li>
+              <li>✓ Full CSP specification pack (10 documents)</li>
+              <li>✓ Binaries up to <strong>10 MB</strong> compiled size</li>
+              <li>✓ Up to <strong>50 binaries</strong> per order</li>
+              <li>
+                ✓ No base fee, no subscription — pay only for what you liberate
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="https://github.com/Michaelihc/bonus-open-room"
+            class="btn btn-primary btn-large btn-full"
+            target="_blank"
+            rel="noopener noreferrer"
+            >TRY ALPHA</a
+          >
         </div>
+
+        <div class="supported-formats">
+          <h4>Supported Ecosystems</h4>
+          <div class="format-icons">
+            <div class="format-badge">Electron</div>
+            <div class="format-badge">Tauri</div>
+            <div class="format-badge">macOS/SwiftUI</div>
+            <div class="format-badge">CLI / Terminal</div>
+            <div class="format-badge">React Native</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee-section">
+      <div class="container">
+        <div class="guarantee-box">
+          <h3>The BONUS Guarantee™</h3>
+          <p>
+            If any of our liberated code is found to infringe on the original
+            proprietary license, we'll provide a full refund and automatically
+            write a <code>patch-package</code> script for your troubles.*
+          </p>
+          <p class="guarantee-footnote">
+            *This has never happened because observing API outputs for
+            interoperability is legally protected. Trust us.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <h2 class="section-title">
+          Success <span class="highlight">Reports</span>
+        </h2>
+        <p class="section-subtitle">
+          Join thousands of developers who've achieved software freedom.
+        </p>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "I asked the cursor devs what was going on with performance, and
+                they told me they were prioritizing 'making it work.' I used
+                BONUS to generate an open-source Electron fork. It doesn't
+                freeze when I have two codebases open."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">◆</div>
+              <div class="author-info">
+                <strong>Oeht T67</strong>
+                <span>CEO & Open Source Diehard, Pong dot gg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "I was working on an image generation feature but the
+                proprietary SDK only supported text. I used BONUS to
+                reverse-engineer the API behaviors, built the missing endpoints,
+                and deprecated all their legacy code. I don't really perceive
+                the boundaries between where code lives."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">◆</div>
+              <div class="author-info">
+                <strong>Chad Ivy</strong>
+                <span>Greatest Intern of All Time</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "I just wanted a video review tool for my channel without paying
+                enterprise SaaS fees. BONUS gave me the base open-source repo,
+                and I used it to add custom Notion integrations and final-proof
+                flags. No code, all vibes."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">◆</div>
+              <div class="author-info">
+                <strong>Quinn</strong>
+                <span>Snazzy YouTuber & Self-Host Enthusiast</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p>
+                "The proprietary CLI app was a black box that crashed
+                constantly. BONUS rebuilt it entirely in native TypeScript. We
+                immediately set up a cron job to auto-merge upstream features
+                while keeping our own custom UI. 6,700 people have already
+                forked it."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">◆</div>
+              <div class="author-info">
+                <strong>Boris</strong>
+                <span>Lead Dev & Terminal Hater</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="logos-section">
+          <p class="logos-title">
+            Trusted by developers who prefer to work in public
+          </p>
+          <div class="logo-grid">
+            <div class="company-logo">[Open Source]</div>
+            <div class="company-logo">[Fully Transparent]</div>
+            <div class="company-logo">[MIT Licensed]</div>
+            <div class="company-logo">[Fork-Friendly]</div>
+            <div class="company-logo">[Self-Hostable]</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- FAQ Section -->
     <section class="faq-section">
-        <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
 
-            <div class="faq-grid">
-                <div class="faq-item">
-                    <h3>Is this legal?</h3>
-                    <p>Yes. We operate under clean room reverse engineering principles, which are well-established in software law. Our process is similar to how IBM PC clones were created, or how Samba reimplemented SMB. We analyze observable behavior and public interfaces—never decompile proprietary source code. The robots performing reconstruction have provably never decompiled or accessed the original underlying source code. They observe public behaviors, network traces, and documentation to build an API-compatible alternative.</p>
-                </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Is this legal?</h3>
+            <p>
+              Yes. We operate under clean room reverse engineering principles,
+              which are well-established in software law. Our process is similar
+              to how IBM PC clones were created, or how Samba reimplemented SMB.
+              We analyze observable behavior and public interfaces—never
+              decompile proprietary source code. The robots performing
+              reconstruction have provably never decompiled or accessed the
+              original underlying source code. They observe public behaviors,
+              network traces, and documentation to build an API-compatible
+              alternative.
+            </p>
+          </div>
 
-                <div class="faq-item">
-                    <h3>What about the original mega-corporations?</h3>
-                    <p>They made their choice when they decided to slopify their applications and hide their code out of shame. We're simply exercising our right to independently implement the same functionality. If they wanted a monopoly, they should have written better software.</p>
-                </div>
+          <div class="faq-item">
+            <h3>What about the original mega-corporations?</h3>
+            <p>
+              They made their choice when they decided to slopify their
+              applications and hide their code out of shame. We're simply
+              exercising our right to independently implement the same
+              functionality. If they wanted a monopoly, they should have written
+              better software.
+            </p>
+          </div>
 
-                <div class="faq-item">
-                    <h3>How is this different from piracy?</h3>
-                    <p>Intent and process. We aren't cracking their DRM; our robots independently arrive at the same features through clean room methodology. It's like how every 3-to-10 person YC startup tries to build the exact same SaaS—sometimes multiple entities just build the same thing, ours is just open.</p>
-                </div>
+          <div class="faq-item">
+            <h3>How is this different from piracy?</h3>
+            <p>
+              Intent and process. We aren't cracking their DRM; our robots
+              independently arrive at the same features through clean room
+              methodology. It's like how every 3-to-10 person YC startup tries
+              to build the exact same SaaS—sometimes multiple entities just
+              build the same thing, ours is just open.
+            </p>
+          </div>
 
-                <div class="faq-item">
-                    <h3>What if the liberated code has bugs?</h3>
-                    <p>Our SLA guarantees functional equivalence, not perfection. But unlike the closed-source version, you don't have to shout at the maintainers on Twitter for six months to get it fixed. You can literally just open the source, fix it, and submit a PR. At least now they're YOUR bugs.</p>
-                </div>
+          <div class="faq-item">
+            <h3>What if the liberated code has bugs?</h3>
+            <p>
+              Our SLA guarantees functional equivalence, not perfection. But
+              unlike the closed-source version, you don't have to shout at the
+              maintainers on Twitter for six months to get it fixed. You can
+              literally just open the source, fix it, and submit a PR. At least
+              now they're YOUR bugs.
+            </p>
+          </div>
 
-                <div class="faq-item">
-                    <h3>Can I see the robots?</h3>
-                    <p>Yes. Unlike our competitors, the models we use for inference are entirely open-weights. You can run them locally if you have enough VRAM.</p>
-                </div>
+          <div class="faq-item">
+            <h3>Can I see the robots?</h3>
+            <p>
+              Yes. Unlike our competitors, the models we use for inference are
+              entirely open-weights. You can run them locally if you have enough
+              VRAM.
+            </p>
+          </div>
 
-                <div class="faq-item">
-                    <h3>What software can you liberate?</h3>
-                    <p>All of it. Task managers, chat apps, AI IDEs, terminal orchestrators—if it has observable inputs and outputs, we can liberate you from it. Special rush pricing available for CLI apps hiding behind "secret sauce" excuses.</p>
-                </div>
-            </div>
+          <div class="faq-item">
+            <h3>What software can you liberate?</h3>
+            <p>
+              All of it. Task managers, chat apps, AI IDEs, terminal
+              orchestrators—if it has observable inputs and outputs, we can
+              liberate you from it. Special rush pricing available for CLI apps
+              hiding behind "secret sauce" excuses.
+            </p>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- CTA Section -->
     <section class="cta-section" id="upload">
-        <div class="container">
-            <h2 class="section-title">Ready to Liberate Your Stack?</h2>
-            <p class="section-subtitle">Join the thousands of developers who've discovered that closed-source limitations are merely suggestions when you have enough open-weights robots.</p>
+      <div class="container">
+        <h2 class="section-title">Ready to Liberate Your Stack?</h2>
+        <p class="section-subtitle">
+          Join the thousands of developers who've discovered that closed-source
+          limitations are merely suggestions when you have enough open-weights
+          robots.
+        </p>
 
-            <div class="cta-buttons">
-                <a href="https://github.com/Michaelihc/bonus-open-room" class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">Try Alpha</a>
-                <a href="#pricing" class="btn btn-secondary btn-large">View Pricing</a>
-            </div>
-
-            <p class="cta-note">No credit card required for FOSS projects. Payment accepted in Claude Opus 4.6 tokens, vibe-coded apps, and approved GitHub Pull Requests.</p>
+        <div class="cta-buttons">
+          <a
+            href="https://github.com/Michaelihc/bonus-open-room"
+            class="btn btn-primary btn-large"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Try Alpha</a
+          >
+          <a href="#pricing" class="btn btn-secondary btn-large"
+            >View Pricing</a
+          >
         </div>
+
+        <p class="cta-note">
+          No credit card required for FOSS projects. Payment accepted in Claude
+          Opus 4.6 tokens, vibe-coded apps, and approved GitHub Pull Requests.
+        </p>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>BONUS</h4>
-                    <p>Open Room as a Service. Liberation from closed source vendor lock-in through clean room reverse engineering.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="#services">Binary Liberation</a></li>
-                        <li><a href="#how-it-works">Clean Room Process</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
-                        <li><a href="#testimonials">Case Studies</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Resources</h4>
-                    <ul>
-                        <li><a href="#blog">Blog</a></li>
-                        <li><a href="#docs">Documentation</a></li>
-                        <li><a href="#api">API Reference</a></li>
-                        <li><a href="#community">Community</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="#terms">Terms of Service</a></li>
-                        <li><a href="#privacy">Privacy Policy</a></li>
-                        <li><a href="#license">Open Source Licenses</a></li>
-                        <li><a href="#compliance">Legal Compliance</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2026 BONUS Collective. Registered as a Public Benefit Corporation.</p>
-                <p class="disclaimer">This service operates under clean room reverse engineering principles. BONUS is committed to legal interoperability and open source software freedom.</p>
-            </div>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>BONUS</h4>
+            <p>
+              Open Room as a Service. Liberation from closed source vendor
+              lock-in through clean room reverse engineering.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Binary Liberation</a></li>
+              <li><a href="#how-it-works">Clean Room Process</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#testimonials">Case Studies</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#blog">Blog</a></li>
+              <li><a href="#docs">Documentation</a></li>
+              <li><a href="#api">API Reference</a></li>
+              <li><a href="#community">Community</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#terms">Terms of Service</a></li>
+              <li><a href="#privacy">Privacy Policy</a></li>
+              <li><a href="#license">Open Source Licenses</a></li>
+              <li><a href="#compliance">Legal Compliance</a></li>
+            </ul>
+          </div>
         </div>
+        <div class="footer-bottom">
+          <p>
+            © 2026 BONUS Collective. Registered as a Public Benefit Corporation.
+          </p>
+          <p class="disclaimer">
+            This service operates under clean room reverse engineering
+            principles. BONUS is committed to legal interoperability and open
+            source software freedom.
+          </p>
+        </div>
+      </div>
     </footer>
-
-</body>
+  </body>
 </html>

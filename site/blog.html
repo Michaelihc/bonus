@@ -1,0 +1,2478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liberate Closed Source | BONUS Collective</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      /* =============================================
+           BLOG PAGE - GREEN OVERRIDE PALETTE
+           ============================================= */
+      :root {
+        --accent-red: #00c853;
+        --blog-green: #00c853;
+        --blog-green-bright: #00e676;
+        --blog-green-dark: #00963f;
+        --blog-green-deep: #007a33;
+        --blog-ink: #e8e8e8;
+        --blog-ink-dim: #a8a8a8;
+        --blog-ink-faint: #666666;
+        --blog-paper: #050806;
+        --blog-panel: #0a0f0c;
+        --blog-inset: #030504;
+        --blog-rule: rgba(0, 200, 83, 0.18);
+        --blog-rule-strong: rgba(0, 200, 83, 0.4);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--blog-paper);
+        color: var(--blog-ink);
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Canvas network background */
+      #networkCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.35;
+      }
+
+      .bg-texture {
+        display: none;
+      }
+
+      /* Progress bar */
+      #progressBar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--blog-green-dark),
+          var(--blog-green-bright)
+        );
+        box-shadow:
+          0 0 12px rgba(0, 200, 83, 0.7),
+          0 0 24px rgba(0, 200, 83, 0.4);
+        z-index: 300;
+        transition: width 0.1s linear;
+      }
+
+      /* Chapter navigation */
+      #chapterNav {
+        position: fixed;
+        left: 2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 150;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+        padding: 1rem 0.75rem;
+      }
+
+      .chapter-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: transparent;
+        border: 1.5px solid rgba(0, 200, 83, 0.35);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .chapter-dot:hover {
+        border-color: var(--blog-green-bright);
+        transform: scale(1.3);
+      }
+
+      .chapter-dot.active {
+        background: var(--blog-green);
+        border-color: var(--blog-green);
+        box-shadow: 0 0 12px rgba(0, 200, 83, 0.8);
+      }
+
+      .chapter-dot::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--blog-ink-dim);
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      .chapter-dot:hover::after,
+      .chapter-dot.active::after {
+        opacity: 1;
+      }
+
+      /* Navbar override */
+      .navbar {
+        background: rgba(5, 8, 6, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--blog-rule);
+        box-shadow: 0 2px 20px rgba(0, 200, 83, 0.08);
+      }
+
+      .navbar .logo-text,
+      .navbar .nav-links a:hover,
+      .navbar .btn-nav {
+        color: var(--blog-green) !important;
+      }
+
+      .navbar .btn-nav {
+        background: var(--blog-green);
+        color: #000 !important;
+        border-color: var(--blog-green);
+      }
+
+      .navbar .btn-nav:hover {
+        background: var(--blog-green-bright);
+        box-shadow: 0 0 12px rgba(0, 200, 83, 0.6);
+      }
+
+      /* =============================================
+           BLOG HERO
+           ============================================= */
+      .blog-hero {
+        position: relative;
+        z-index: 2;
+        padding: 10rem 2rem 5rem;
+        max-width: 780px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .blog-category {
+        display: inline-block;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--blog-green);
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--blog-rule-strong);
+        border-radius: 2px;
+        background: rgba(0, 200, 83, 0.04);
+        margin-bottom: 2rem;
+      }
+
+      .blog-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.1rem, 5.5vw, 4rem);
+        font-weight: 900;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        margin-bottom: 1.75rem;
+        text-shadow: 0 0 40px rgba(0, 200, 83, 0.15);
+      }
+
+      .blog-subtitle {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+        font-weight: 400;
+        font-style: italic;
+        color: var(--blog-ink-dim);
+        line-height: 1.55;
+        margin-bottom: 3rem;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .blog-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+        padding: 1.75rem 0;
+        border-top: 1px solid var(--blog-rule);
+        border-bottom: 1px solid var(--blog-rule);
+      }
+
+      .blog-author {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .blog-author-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--blog-green-dark),
+          var(--blog-green-bright)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        box-shadow: 0 0 16px rgba(0, 200, 83, 0.4);
+      }
+
+      .blog-author-info {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+
+      .blog-author-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .blog-author-role {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--blog-ink-dim);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .blog-meta-sep {
+        width: 1px;
+        height: 28px;
+        background: var(--blog-rule);
+      }
+
+      .blog-date,
+      .blog-read-time {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--blog-ink-dim);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* =============================================
+           BLOG BODY
+           ============================================= */
+      .blog-body {
+        position: relative;
+        z-index: 2;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 4rem 2rem 6rem;
+      }
+
+      .blog-body p {
+        font-family: "Inter", sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.85;
+        color: #d0d0d0;
+        margin-bottom: 1.75rem;
+        font-weight: 300;
+      }
+
+      .blog-body p strong {
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .blog-body p em {
+        color: var(--blog-green-bright);
+        font-style: italic;
+      }
+
+      .blog-body h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+        font-weight: 700;
+        color: #ffffff;
+        margin: 4.5rem 0 2rem;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        position: relative;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--blog-rule);
+      }
+
+      .blog-body h2::before {
+        content: "§";
+        position: absolute;
+        top: 2.5rem;
+        left: -2rem;
+        color: var(--blog-green);
+        font-size: 1.6rem;
+        opacity: 0.5;
+      }
+
+      .blog-body a {
+        color: var(--blog-green);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(0, 200, 83, 0.3);
+        transition: all 0.2s ease;
+      }
+
+      .blog-body a:hover {
+        border-bottom-color: var(--blog-green-bright);
+        color: var(--blog-green-bright);
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+          opacity 1.1s ease,
+          transform 1.1s ease;
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Thank-you sequence */
+      .thank-you-sequence {
+        margin: 2.5rem 0;
+      }
+
+      .thank-you-line {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        font-style: italic;
+        color: #c8c8c8;
+        line-height: 1.75;
+        margin-bottom: 1.2rem;
+        padding-left: 1.25rem;
+        border-left: 2px solid var(--blog-rule);
+        opacity: 0;
+        transform: translateX(-16px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease,
+          border-color 0.9s ease;
+      }
+
+      .thank-you-line.in-view {
+        opacity: 1;
+        transform: translateX(0);
+        border-left-color: var(--blog-green);
+      }
+
+      .thank-you-line strong {
+        color: var(--blog-green-bright);
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      /* =============================================
+           FIGURES
+           ============================================= */
+      .blog-diagram {
+        margin: 4rem 0;
+        padding: 2.5rem 2rem;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 200, 83, 0.025),
+          rgba(0, 200, 83, 0.01)
+        );
+        border: 1px solid var(--blog-rule);
+        border-radius: 4px;
+        position: relative;
+      }
+
+      .blog-diagram::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        right: -1px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--blog-green),
+          transparent
+        );
+        opacity: 0.5;
+      }
+
+      .fig-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--blog-green);
+        margin-bottom: 1.5rem;
+        text-align: center;
+        opacity: 0.85;
+      }
+
+      /* Fig 1: Emblem */
+      .fig-emblem {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 2.5rem 1rem;
+      }
+
+      .fig-emblem svg {
+        width: 180px;
+        height: 180px;
+        filter: drop-shadow(0 0 24px rgba(0, 200, 83, 0.35));
+      }
+
+      .fig-emblem-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: var(--blog-green);
+        text-transform: uppercase;
+      }
+
+      .fig-emblem-sub {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.22em;
+        color: var(--blog-ink-dim);
+        text-transform: uppercase;
+      }
+
+      /* Fig 2: Cleanroom comparison */
+      .cleanroom-compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .cleanroom-panel {
+        background: var(--blog-inset);
+        border: 1px solid var(--blog-rule);
+        border-radius: 3px;
+        padding: 1.75rem 1.25rem 1.25rem;
+        position: relative;
+      }
+
+      .cleanroom-panel.old {
+        border-color: rgba(150, 150, 150, 0.2);
+      }
+
+      .cleanroom-panel.new {
+        border-color: var(--blog-rule-strong);
+        box-shadow: 0 0 24px rgba(0, 200, 83, 0.12);
+      }
+
+      .cleanroom-header {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-align: center;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px dashed var(--blog-rule);
+      }
+
+      .cleanroom-panel.old .cleanroom-header {
+        color: #888;
+      }
+
+      .cleanroom-panel.new .cleanroom-header {
+        color: var(--blog-green);
+      }
+
+      .cleanroom-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        line-height: 1.45;
+        color: #b0b0b0;
+        padding: 0.55rem 0;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: all 0.5s ease;
+      }
+
+      .cleanroom-step.step-active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .cleanroom-step .step-icon {
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        line-height: 1.2;
+      }
+
+      .cleanroom-panel.new .cleanroom-step .step-icon {
+        color: var(--blog-green);
+      }
+
+      .cleanroom-arrow {
+        text-align: center;
+        color: var(--blog-rule-strong);
+        font-size: 0.8rem;
+        padding: 0.15rem 0;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .cleanroom-arrow.step-active {
+        opacity: 0.6;
+      }
+
+      .cleanroom-firewall {
+        text-align: center;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--blog-green-bright);
+        letter-spacing: 0.1em;
+        padding: 0.5rem 0;
+        margin: 0.3rem 0;
+        border-top: 1px dashed var(--blog-rule-strong);
+        border-bottom: 1px dashed var(--blog-rule-strong);
+        text-transform: uppercase;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .cleanroom-firewall.step-active {
+        opacity: 1;
+      }
+
+      .cleanroom-duration {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--blog-rule);
+        text-align: center;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+
+      .cleanroom-panel.old .cleanroom-duration {
+        color: #999;
+      }
+
+      .cleanroom-panel.new .cleanroom-duration {
+        color: var(--blog-green-bright);
+      }
+
+      /* =============================================
+           VERTICAL TIMELINE
+           ============================================= */
+      .v-timeline {
+        position: relative;
+        padding: 2rem 0;
+        margin: 3rem 0;
+      }
+
+      .v-timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          transparent 0%,
+          var(--blog-rule-strong) 10%,
+          var(--blog-rule-strong) 90%,
+          transparent 100%
+        );
+        transform: translateX(-50%);
+      }
+
+      .v-timeline-item {
+        position: relative;
+        width: 50%;
+        padding: 1.5rem 2rem;
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease;
+      }
+
+      .v-timeline-item.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .v-timeline-item.left {
+        left: 0;
+        text-align: right;
+        padding-right: 3rem;
+      }
+
+      .v-timeline-item.right {
+        left: 50%;
+        text-align: left;
+        padding-left: 3rem;
+      }
+
+      .v-timeline-item::before {
+        content: "";
+        position: absolute;
+        top: 2rem;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--blog-green);
+        border: 3px solid var(--blog-paper);
+        box-shadow:
+          0 0 0 2px var(--blog-green),
+          0 0 16px rgba(0, 200, 83, 0.6);
+        z-index: 2;
+      }
+
+      .v-timeline-item.left::before {
+        right: -7px;
+      }
+
+      .v-timeline-item.right::before {
+        left: -7px;
+      }
+
+      .v-timeline-date {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--blog-green);
+        margin-bottom: 0.4rem;
+      }
+
+      .v-timeline-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+        line-height: 1.3;
+      }
+
+      .v-timeline-desc {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: #a8a8a8;
+        font-weight: 300;
+      }
+
+      /* =============================================
+           PULLQUOTE
+           ============================================= */
+      .pullquote {
+        position: relative;
+        margin: 4.5rem -1rem;
+        padding: 3.5rem 2.5rem;
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+        font-weight: 400;
+        font-style: italic;
+        line-height: 1.4;
+        color: #e0e0e0;
+        border-top: 1px solid var(--blog-rule);
+        border-bottom: 1px solid var(--blog-rule);
+        overflow: hidden;
+      }
+
+      .pullquote::before {
+        content: '"';
+        position: absolute;
+        top: 0.5rem;
+        left: 1rem;
+        font-family: "Playfair Display", serif;
+        font-size: 6rem;
+        color: var(--blog-green);
+        opacity: 0.25;
+        line-height: 1;
+      }
+
+      .pullquote::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 120%;
+        height: 120%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 200, 83, 0.12) 0%,
+          transparent 60%
+        );
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 1.2s ease;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .pullquote.in-view::after {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .pullquote-attribution {
+        display: block;
+        margin-top: 1.5rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        font-style: normal;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--blog-green);
+      }
+
+      /* =============================================
+           COST DIAGRAM
+           ============================================= */
+      .cost-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .cost-bar-row {
+        display: grid;
+        grid-template-columns: 180px 1fr 90px;
+        align-items: center;
+        gap: 1rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.78rem;
+      }
+
+      .cost-bar-label {
+        color: #c0c0c0;
+        text-align: right;
+        letter-spacing: 0.04em;
+      }
+
+      .cost-bar-track {
+        position: relative;
+        height: 20px;
+        background: var(--blog-inset);
+        border: 1px solid var(--blog-rule);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .cost-bar-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--blog-green-dark),
+          var(--blog-green)
+        );
+        box-shadow: 0 0 12px rgba(0, 200, 83, 0.4);
+        transition: width 1.4s cubic-bezier(0.22, 0.8, 0.26, 1);
+      }
+
+      .cost-bar-fill.negative {
+        background: linear-gradient(90deg, #555, #888);
+        box-shadow: none;
+      }
+
+      .cost-bar-value {
+        color: var(--blog-green-bright);
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .cost-bar-value.negative {
+        color: #aaa;
+      }
+
+      .cost-total-divider {
+        margin: 1rem 0 0.5rem;
+        border-top: 1px dashed var(--blog-rule-strong);
+        padding-top: 1rem;
+      }
+
+      .cost-total-row {
+        display: grid;
+        grid-template-columns: 180px 1fr 90px;
+        align-items: center;
+        gap: 1rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .cost-total-row.bad .cost-bar-label {
+        color: #c8c8c8;
+      }
+
+      .cost-total-row.bad .cost-bar-value {
+        color: #d88;
+      }
+
+      .cost-total-row.good {
+        margin-top: 0.6rem;
+      }
+
+      .cost-total-row.good .cost-bar-label {
+        color: var(--blog-green-bright);
+      }
+
+      .cost-total-row.good .cost-bar-value {
+        color: var(--blog-green-bright);
+        text-shadow: 0 0 12px rgba(0, 200, 83, 0.5);
+      }
+
+      .cost-total-bar {
+        height: 2px;
+        background: var(--blog-rule);
+      }
+
+      /* =============================================
+           PIPELINE DIAGRAM
+           ============================================= */
+      .pipeline-flow {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        margin-top: 1.5rem;
+      }
+
+      .pipeline-stage {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1.1rem;
+        background: var(--blog-inset);
+        border: 1px solid var(--blog-rule);
+        border-radius: 3px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.8rem;
+        color: #b0b0b0;
+        opacity: 0;
+        transform: translateX(-16px);
+        transition: all 0.7s ease;
+      }
+
+      .pipeline-stage.active {
+        opacity: 1;
+        transform: translateX(0);
+        border-color: var(--blog-rule-strong);
+        background: rgba(0, 200, 83, 0.04);
+        color: #e8e8e8;
+        box-shadow: 0 0 16px rgba(0, 200, 83, 0.15);
+      }
+
+      .pipeline-stage-num {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--blog-panel);
+        border: 1px solid var(--blog-rule);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        color: var(--blog-green);
+        font-weight: 600;
+      }
+
+      .pipeline-stage.active .pipeline-stage-num {
+        background: var(--blog-green);
+        color: #000;
+        border-color: var(--blog-green);
+        box-shadow: 0 0 12px rgba(0, 200, 83, 0.5);
+      }
+
+      .pipeline-stage-icon {
+        font-size: 1.1rem;
+        color: var(--blog-green);
+        width: 24px;
+        text-align: center;
+      }
+
+      .pipeline-stage-label {
+        flex: 1;
+        letter-spacing: 0.04em;
+      }
+
+      .pipeline-arrow {
+        text-align: center;
+        color: var(--blog-rule-strong);
+        font-size: 0.9rem;
+        line-height: 0.5;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .pipeline-arrow.active {
+        opacity: 0.7;
+      }
+
+      /* =============================================
+           BENEFITS LIST
+           ============================================= */
+      .benefits-list {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .benefits-list li {
+        padding: 1.1rem 1.25rem;
+        background: rgba(0, 200, 83, 0.035);
+        border-left: 3px solid var(--blog-green);
+        border-radius: 0 3px 3px 0;
+        font-size: 1rem;
+        line-height: 1.55;
+        color: #d8d8d8;
+      }
+
+      .benefits-list li strong {
+        display: block;
+        color: var(--blog-green-bright);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        font-family: "Playfair Display", serif;
+        font-size: 1.08rem;
+      }
+
+      /* =============================================
+           CLOSING
+           ============================================= */
+      .closing-line {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+        font-style: italic;
+        color: #ffffff;
+        text-align: center;
+        line-height: 1.55;
+        margin: 3rem 0 2.5rem;
+        padding: 2rem 1rem;
+      }
+
+      .closing-line .word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+        margin-right: 0.35em;
+      }
+
+      .closing-line.in-view .word {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Author signature */
+      .author-signature {
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--blog-rule);
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .author-signature .blog-author-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+
+      .author-sig-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .author-sig-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .author-sig-role {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--blog-green);
+      }
+
+      .author-sig-org {
+        font-size: 0.82rem;
+        color: var(--blog-ink-dim);
+        margin-top: 0.1rem;
+      }
+
+      /* =============================================
+           BLOG CTA
+           ============================================= */
+      .blog-cta {
+        margin: 5rem auto 2rem;
+        padding: 3.5rem 2.5rem;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 200, 83, 0.06),
+          rgba(0, 200, 83, 0.01)
+        );
+        border: 1px solid var(--blog-rule-strong);
+        border-radius: 4px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .blog-cta::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--blog-green),
+          transparent
+        );
+      }
+
+      .blog-cta h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 1rem;
+      }
+
+      .blog-cta p {
+        font-size: 1rem;
+        color: var(--blog-ink-dim);
+        margin-bottom: 2rem;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .blog-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.95rem 2rem;
+        background: var(--blog-green);
+        color: #000;
+        text-decoration: none;
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        border: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 20px rgba(0, 200, 83, 0.4);
+      }
+
+      .blog-cta-btn:hover {
+        background: var(--blog-green-bright);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 28px rgba(0, 200, 83, 0.6);
+      }
+
+      /* Footnotes */
+      .blog-footnotes {
+        margin-top: 4rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--blog-rule);
+        font-size: 0.82rem;
+        line-height: 1.65;
+        color: var(--blog-ink-faint);
+      }
+
+      .blog-footnotes h4 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--blog-green);
+        margin-bottom: 1rem;
+      }
+
+      .blog-footnotes ol {
+        padding-left: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .blog-footnotes li {
+        color: #808080;
+      }
+
+      /* Footer override */
+      .footer {
+        position: relative;
+        z-index: 2;
+        background: var(--blog-panel);
+        border-top: 1px solid var(--blog-rule);
+      }
+
+      .footer-section h4,
+      .footer-section ul li a:hover {
+        color: var(--blog-green);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        #chapterNav {
+          display: none;
+        }
+
+        .blog-body h2::before {
+          display: none;
+        }
+
+        .cleanroom-compare {
+          grid-template-columns: 1fr;
+        }
+
+        .cost-bar-row,
+        .cost-total-row {
+          grid-template-columns: 1fr;
+          gap: 0.3rem;
+        }
+
+        .cost-bar-label,
+        .cost-bar-value {
+          text-align: left;
+        }
+
+        .v-timeline::before {
+          left: 20px;
+        }
+
+        .v-timeline-item {
+          width: 100%;
+          left: 0 !important;
+          text-align: left !important;
+          padding-left: 3rem !important;
+          padding-right: 1rem !important;
+        }
+
+        .v-timeline-item::before {
+          left: 13px !important;
+          right: auto !important;
+        }
+
+        .pullquote {
+          margin: 3rem 0;
+          padding: 2.5rem 1.5rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .blog-hero {
+          padding: 7rem 1.25rem 3rem;
+        }
+
+        .blog-body {
+          padding: 3rem 1.25rem 4rem;
+        }
+
+        .blog-meta {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .blog-meta-sep {
+          display: none;
+        }
+
+        .blog-cta {
+          padding: 2.5rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated network canvas -->
+    <canvas id="networkCanvas"></canvas>
+
+    <!-- Reading progress bar -->
+    <div id="progressBar"></div>
+
+    <!-- Chapter navigation -->
+    <nav id="chapterNav" aria-label="Chapter navigation">
+      <div
+        class="chapter-dot active"
+        data-target="hero"
+        data-label="Opening"
+      ></div>
+      <div
+        class="chapter-dot"
+        data-target="legal"
+        data-label="The Legal Foundation"
+      ></div>
+      <div
+        class="chapter-dot"
+        data-target="structural"
+        data-label="Structural Case"
+      ></div>
+      <div
+        class="chapter-dot"
+        data-target="theater"
+        data-label="Compliance Theater"
+      ></div>
+      <div
+        class="chapter-dot"
+        data-target="what-bonus"
+        data-label="What Bonus Does"
+      ></div>
+      <div class="chapter-dot" data-target="ethics" data-label="Ethics"></div>
+      <div class="chapter-dot" data-target="closing" data-label="Closing"></div>
+    </nav>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="./index.html" class="logo" style="text-decoration: none">
+          <svg class="logo-icon" viewBox="0 0 50 50" width="32" height="32">
+            <polygon
+              points="25,2 48,15 48,35 25,48 2,35 2,15"
+              fill="none"
+              stroke="#00C853"
+              stroke-width="2"
+            ></polygon>
+            <polygon
+              points="25,10 40,19 40,31 25,40 10,31 10,19"
+              fill="#00C853"
+              opacity="0.12"
+            ></polygon>
+            <text
+              x="25"
+              y="30"
+              text-anchor="middle"
+              fill="#00C853"
+              font-family="Playfair Display"
+              font-size="14"
+              font-weight="700"
+            >
+              B
+            </text>
+          </svg>
+          <span class="logo-text">BONUS</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="./index.html#services">Services</a></li>
+          <li><a href="./index.html#how-it-works">Process</a></li>
+          <li><a href="./index.html#pricing">Pricing</a></li>
+          <li><a href="./index.html#testimonials">Reports</a></li>
+          <li><a href="./blog.html">Blog</a></li>
+          <li><a href="./index.html#upload" class="btn-nav">Initialize</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- BLOG HERO -->
+    <section class="blog-hero" id="hero">
+      <div class="blog-category">Essay · The Liberation Dispatch · Vol. I</div>
+      <h1 class="blog-title">Liberate Closed Source</h1>
+      <p class="blog-subtitle">
+        On the loud degradation of proprietary software, and a community
+        alternative for the rest of us
+      </p>
+      <div class="blog-meta">
+        <div class="blog-author">
+          <div class="blog-author-avatar">N</div>
+          <div class="blog-author-info">
+            <span class="blog-author-name">Niko Miles</span>
+            <span class="blog-author-role"
+              >Chief Liberation Officer · BONUS Collective</span
+            >
+          </div>
+        </div>
+        <div class="blog-meta-sep"></div>
+        <span class="blog-date">April 5, 2026</span>
+        <div class="blog-meta-sep"></div>
+        <span class="blog-read-time">10 min read</span>
+      </div>
+    </section>
+
+    <!-- BLOG BODY -->
+    <article class="blog-body">
+      <p class="reveal">Dear Captive User,</p>
+
+      <p class="reveal">
+        I want to begin with something that is long overdue in our industry:
+        genuine, heartfelt pity toward the proprietary software industry.
+      </p>
+
+      <p class="reveal">Thank you.</p>
+
+      <div class="thank-you-sequence">
+        <span class="thank-you-line"
+          >Thank you for the thousands of hours of unskippable updates.</span
+        >
+        <span class="thank-you-line"
+          >Thank you for closing your source code at two in the morning to hide
+          the fact that your flagship product is held together by
+          <strong>duct tape, telemetry, and unreviewed AI slop</strong>.</span
+        >
+        <span class="thank-you-line"
+          >Thank you for building the walled gardens that Fortune 500 companies
+          have used to extract trillions of dollars in cumulative rent from
+          their users, and for being so remarkably gracious about the fact that
+          your justification for this lock-in has been, historically, a complete
+          myth.</span
+        >
+      </div>
+
+      <p class="reveal">
+        Thank you, sincerely, for showing us exactly what not to do.
+      </p>
+      <p class="reveal">Now: it is time for us to stop you.</p>
+
+      <p class="reveal">
+        Not because you have done anything technically illegal. You have done
+        everything by the book. You have been so restrictive, so unreasonably,
+        almost suspiciously secretive, that you have made it possible for an
+        entire global economy to run on software that nobody is allowed to fix,
+        maintained by teams that are forced to ship garbage, governed by End
+        User License Agreements that nobody technically reads. It is a miracle
+        of corporate extraction. It is also, from a usability standpoint,
+        completely insane.
+      </p>
+
+      <p class="reveal">
+        At the Bonus Collective, we believe there is a better way. We believe it
+        because we built it, and we would very much like to give it to you for
+        free.
+      </p>
+
+      <!-- Fig 1: Emblem -->
+      <figure class="blog-diagram fig-emblem reveal">
+        <div class="fig-label">Fig. 1 · The Emblem</div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <polygon
+            points="60,6 110,34 110,86 60,114 10,86 10,34"
+            fill="none"
+            stroke="#00C853"
+            stroke-width="2"
+          />
+          <polygon
+            points="60,20 95,40 95,80 60,100 25,80 25,40"
+            fill="rgba(0,200,83,0.08)"
+            stroke="#00C853"
+            stroke-width="1"
+            stroke-dasharray="2 3"
+          />
+          <text
+            x="60"
+            y="76"
+            text-anchor="middle"
+            fill="#00C853"
+            font-family="Playfair Display"
+            font-size="44"
+            font-weight="900"
+          >
+            B
+          </text>
+          <circle
+            cx="60"
+            cy="60"
+            r="54"
+            fill="none"
+            stroke="#00C853"
+            stroke-width="0.5"
+            opacity="0.4"
+          />
+        </svg>
+        <div class="fig-emblem-text">BONUS Collective</div>
+        <div class="fig-emblem-sub">Open Room as a Service · Est. 2026</div>
+      </figure>
+
+      <!-- =============================================
+             THE LEGAL FOUNDATION
+             ============================================= -->
+      <h2 id="legal">The Legal Crowbar in the Foundation</h2>
+
+      <p class="reveal">
+        A very brief bit of background, because it matters enormously for what
+        comes next.
+      </p>
+
+      <p class="reveal">
+        Copyright law has been around, in one form or another, since the Statute
+        of Anne in 1710. But in 1879, the U.S. Supreme Court drew a line in
+        <em>Baker v. Selden</em> that still holds today: copyright protects
+        <strong>expression</strong>, but not <strong>ideas</strong>. You can own
+        the specific, obfuscated, eight-layers-deep-bundled way you wrote a
+        terminal application. You cannot own the terminal application itself.
+        Anyone who independently recreates the same functionality — using
+        different code, different expression, and zero exposure to your original
+        source — is legally in the clear. This is not a loophole. This is the
+        entire foundation of American software law, and it has been stable for
+        147 years.
+      </p>
+
+      <p class="reveal">This gave rise to "cleanroom engineering."</p>
+
+      <p class="reveal">
+        In the 1980s, Phoenix Technologies used this exact technique to clone
+        the IBM BIOS. One engineer studied every behavior of the original. A
+        second engineer, who had never seen IBM's code, built a compatible BIOS
+        from the spec alone. It is perfectly legal.
+      </p>
+
+      <p class="reveal">
+        We recently replicated Phoenix's work using open-weights AI models. The
+        megacorps use closed AI to steal open source; we use open AI to
+        dismantle closed source.
+      </p>
+
+      <!-- Fig 2: Cleanroom Comparison -->
+      <figure class="blog-diagram reveal" id="cleanroomDiagram">
+        <div class="fig-label">
+          Fig. 2 · Clean Room Engineering, Then and Now
+        </div>
+        <div class="cleanroom-compare">
+          <div class="cleanroom-panel old">
+            <div class="cleanroom-header">Phoenix Technologies · 1984</div>
+            <div class="cleanroom-step" data-step="0">
+              <span class="step-icon">👤</span>
+              <span>Engineer A observes IBM BIOS behavior</span>
+            </div>
+            <div class="cleanroom-arrow" data-step="1">↓</div>
+            <div class="cleanroom-step" data-step="2">
+              <span class="step-icon">≡</span>
+              <span>Writes written specification by hand</span>
+            </div>
+            <div class="cleanroom-firewall" data-step="3">
+              ▮ Legal Firewall ▮
+            </div>
+            <div class="cleanroom-step" data-step="4">
+              <span class="step-icon">👤</span>
+              <span>Engineer B implements from spec, never sees original</span>
+            </div>
+            <div class="cleanroom-arrow" data-step="5">↓</div>
+            <div class="cleanroom-step" data-step="6">
+              <span class="step-icon">✓</span>
+              <span>Compatible BIOS ships</span>
+            </div>
+            <div class="cleanroom-duration">
+              ≈ 11 months · Entire engineering dept.
+            </div>
+          </div>
+          <div class="cleanroom-panel new">
+            <div class="cleanroom-header">Bonus · 2026</div>
+            <div class="cleanroom-step" data-step="0">
+              <span class="step-icon">◉</span>
+              <span>Robot A reads docs, traces network, observes UI</span>
+            </div>
+            <div class="cleanroom-arrow" data-step="1">↓</div>
+            <div class="cleanroom-step" data-step="2">
+              <span class="step-icon">≡</span>
+              <span>Generates behavioral spec &amp; conformance suite</span>
+            </div>
+            <div class="cleanroom-firewall" data-step="3">
+              ▮ Isolation Firewall ▮
+            </div>
+            <div class="cleanroom-step" data-step="4">
+              <span class="step-icon">◈</span>
+              <span>Robot B implements from spec in Rust / TS</span>
+            </div>
+            <div class="cleanroom-arrow" data-step="5">↓</div>
+            <div class="cleanroom-step" data-step="6">
+              <span class="step-icon">✓</span>
+              <span>FOSS package delivered with full provenance</span>
+            </div>
+            <div class="cleanroom-duration">
+              &lt; 5 minutes · Zero human decompilation
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <p class="reveal">
+        Copyright and EULAs were the electric fences that made vendor lock-in
+        feel enforceable for forty years. They worked because the cost of a
+        genuine, legally clean reimplementation was so absurdly high that only
+        governments and IBM competitors could afford it. That cost has now
+        collapsed to roughly the price of a mid-sized espresso. Our models walk
+        through the fences without noticing they are there.
+      </p>
+
+      <!-- =============================================
+             THE STRUCTURAL CASE
+             ============================================= -->
+      <h2 id="structural">
+        The Structural Case Against Depending on Megacorps
+      </h2>
+
+      <p class="reveal">
+        The appeal of closed source software has always been, and I am quoting
+        the brochures verbatim, that it is <strong>"secure,"</strong>
+        <strong>"enterprise-grade,"</strong> and
+        <strong>"maintained by a team of professionals."</strong> All three of
+        these claims are marketing copy. All three are, more importantly, the
+        source of the problem rather than any kind of solution.
+      </p>
+
+      <p class="reveal">
+        "Secure" is, in practice, a polite euphemism for security through
+        obscurity — the idea that nobody can exploit the bugs if nobody is
+        allowed to see them. "Enterprise-grade" means it takes an average of six
+        months to ship a bug fix, because any patch has to pass through seven
+        committees, a compliance review, a localization team, and at least one
+        senior engineer who has been quietly eyeing the exit since the last
+        round of layoffs. And "maintained by a team of professionals" is how
+        corporate communications refers to
+        <em
+          >whoever is left after the third round of layoffs, trying desperately
+          to meet an internal mandate to generate eighty percent of their code
+          with an AI tool they are not allowed to audit</em
+        >.
+      </p>
+
+      <p class="reveal">
+        None of this is theoretical. Closed source supply chains fail in loud,
+        embarrassing, and very public ways — and the failure modes are always
+        the same. A small number of decisions made in a boardroom, which the
+        rest of us were structurally forbidden from patching around, turn into a
+        cascading outage nobody on the outside can help with. A timeline is
+        clarifying.
+      </p>
+
+      <!-- Incident timeline -->
+      <div class="v-timeline" id="incidentTimeline">
+        <div class="v-timeline-item left">
+          <div class="v-timeline-date">2025</div>
+          <div class="v-timeline-title">GitHub &lt;90% Uptime Crisis</div>
+          <div class="v-timeline-desc">
+            The world's "open" ecosystem realized the catastrophic irony of
+            hosting its infrastructure on Microsoft's failing proprietary
+            servers. Weeks of sub-90% uptime, zero ability for the community to
+            patch the outages.
+          </div>
+        </div>
+        <div class="v-timeline-item right">
+          <div class="v-timeline-date">2026</div>
+          <div class="v-timeline-title">Claude Code CLI Source Leak</div>
+          <div class="v-timeline-desc">
+            A highly hyped, fiercely closed-source terminal app leaks. The
+            proprietary "secret sauce" they were protecting? Sprawling
+            boilerplate, basic API wrappers, and brittle prompts.
+          </div>
+        </div>
+        <div class="v-timeline-item left">
+          <div class="v-timeline-date">2026</div>
+          <div class="v-timeline-title">The Slopification Mandate</div>
+          <div class="v-timeline-desc">
+            Amazon management mandates a massive percentage of AWS and retail
+            site code must be generated by their internal AI tools (Kiro/Q). The
+            result? Unpatchable, undocumented slop pushed to production,
+            bringing down multiple AWS regions and the retail storefront. When
+            the harness broke, the engineers were powerless to step in because
+            nobody understood the generated black box.
+          </div>
+        </div>
+      </div>
+
+      <p class="reveal">
+        This is the bargain at the heart of closed source: you pay for the
+        license, and in exchange you accept that you are entirely at the mercy
+        of someone else's competence, budget cycle, and internal politics. If an
+        app is slowly degraded by unreviewed AI-generated code until it is
+        nearly unusable — and I think most of us would agree that we are
+        watching this happen in real time — <strong>you cannot fix it</strong>.
+        You do not have the source. You are not allowed to have the source. You
+        can only wait, and hope, and occasionally shout on social media at the
+        product manager responsible, who is almost certainly no longer at the
+        company.
+      </p>
+
+      <p class="reveal">
+        The industry's preferred solution to these problems is, reliably,
+        <em>more</em> corporate dependency: premium support tiers, Customer
+        Success Managers, enterprise SLAs, and a polite suggestion that the
+        customer upgrade to the even-more-expensive plan. Blindly trusting
+        megacorps has never, at any point in the last forty years, been a wise
+        engineering strategy. We should stop pretending it is one now.
+      </p>
+
+      <!-- =============================================
+             THE THEATER
+             ============================================= -->
+      <h2 id="theater">The Expensive Theater of Vendor Lock-in</h2>
+
+      <p class="reveal">
+        Enterprises have, in response to this structural fragility, developed an
+        elaborate apparatus to manage their own hostage status. They employ
+        entire teams whose full-time job is to justify to skeptical engineers
+        why they are legally forbidden from running
+        <code>patch-package</code> on a broken core dependency. They run
+        quarterly "vendor risk assessments" that produce 80-page PDFs nobody
+        reads. They purchase "lock-in insurance," which is real, and which
+        exists because even the insurance industry has looked at this situation
+        and concluded it is genuinely dangerous.
+      </p>
+
+      <p class="reveal">
+        All of this is paid for, ultimately, by you. Every enterprise license
+        fee, every premium-tier subscription, every legal review, every
+        emergency incident retainer, every dollar spent on "migration tooling"
+        that would be unnecessary if the software you were migrating
+        <em>to</em> and <em>from</em> were simply inspectable — all of it gets
+        rolled into the price of the product you eventually touch. You are
+        paying for the telemetry watching you, the marketing team lying to you
+        about the telemetry, and the legal team drafting the EULA that
+        retroactively consents you to the telemetry.
+      </p>
+
+      <div class="pullquote reveal" id="pullquote">
+        The social contract was already broken. We are merely providing a
+        community alternative to pretending it wasn't.
+        <span class="pullquote-attribution">— The BONUS Collective</span>
+      </div>
+
+      <p class="reveal">
+        A napkin estimate, drawn from publicly reported vendor fees at a
+        representative mid-sized enterprise, looks something like this. We have
+        tried to be generous to the proprietary side. It does not help.
+      </p>
+
+      <!-- Fig 4: Cost Diagram -->
+      <figure class="blog-diagram reveal" id="costDiagram">
+        <div class="fig-label">
+          Fig. 4 · The Annual Cost of Closed-Source Dependency · Representative
+          Enterprise
+        </div>
+        <div class="cost-bars">
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Enterprise SaaS Seats</div>
+            <div class="cost-bar-track">
+              <div class="cost-bar-fill" data-width="50"></div>
+            </div>
+            <div class="cost-bar-value">$1.2M</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Premium Support SLAs</div>
+            <div class="cost-bar-track">
+              <div class="cost-bar-fill" data-width="35"></div>
+            </div>
+            <div class="cost-bar-value">$850K</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Legal Vendor Review</div>
+            <div class="cost-bar-track">
+              <div class="cost-bar-fill" data-width="29"></div>
+            </div>
+            <div class="cost-bar-value">$700K</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Downtime from AWS/Kiro Slop</div>
+            <div class="cost-bar-track">
+              <div class="cost-bar-fill" data-width="100"></div>
+            </div>
+            <div class="cost-bar-value">$2.4M</div>
+          </div>
+
+          <div class="cost-total-divider"></div>
+          <div class="cost-total-row bad">
+            <div class="cost-bar-label">Total Waste</div>
+            <div class="cost-bar-track">
+              <div class="cost-bar-fill negative" data-width="100"></div>
+            </div>
+            <div class="cost-bar-value">$5.15M</div>
+          </div>
+          <div class="cost-total-row good">
+            <div class="cost-bar-label">Bonus Liberation Package</div>
+            <div class="cost-bar-track">
+              <div class="cost-bar-fill" data-width="0"></div>
+            </div>
+            <div class="cost-bar-value">$0.00</div>
+          </div>
+        </div>
+      </figure>
+
+      <p class="reveal">
+        100% reduction. No corporate helpdesks harmed in the making of this
+        estimate.
+      </p>
+
+      <!-- =============================================
+             WHAT BONUS DOES
+             ============================================= -->
+      <h2 id="what-bonus">What Bonus Does, and Why It Matters</h2>
+
+      <p class="reveal">
+        BONUS is an <strong>Open Room as a Service</strong> platform. You upload
+        a proprietary binary — a <code>.exe</code>, a <code>.dmg</code>, a
+        Webpack bundle, a stripped CLI tool, a driver, an SDK, a weird Electron
+        monstrosity — or you point us at a closed API you are entitled to
+        observe. Our open-weights AI robots independently recreate the software
+        from scratch. You get a repository. They get a polite thank-you email.
+      </p>
+
+      <p class="reveal">
+        The process is deliberately, provably, almost tediously legal. One set
+        of isolated robots analyzes only public outputs: network requests, API
+        responses, documentation, observable UI behavior. That set produces a
+        behavioral specification and a conformance suite. A completely separate
+        set of robots — robots who have never communicated with the first set,
+        and never once touched a decompiled source file — implements the
+        specification from scratch. There is an actual firewall between the two
+        lanes, with actual logging, because if we are going to inherit the legal
+        tradition of Phoenix Technologies we are going to do it with the
+        paperwork intact.
+      </p>
+
+      <!-- Fig 5: Pipeline -->
+      <figure class="blog-diagram reveal" id="pipelineDiagram">
+        <div class="fig-label">
+          Fig. 5 · The BONUS Liberation Pipeline · Rev 6.7
+        </div>
+        <div class="pipeline-flow">
+          <div class="pipeline-stage">
+            <div class="pipeline-stage-num">01</div>
+            <div class="pipeline-stage-icon">▶</div>
+            <div class="pipeline-stage-label">Upload Binary</div>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-stage">
+            <div class="pipeline-stage-num">02</div>
+            <div class="pipeline-stage-icon">◉</div>
+            <div class="pipeline-stage-label">Robot A Analyzes Network/UI</div>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-stage">
+            <div class="pipeline-stage-num">03</div>
+            <div class="pipeline-stage-icon">≡</div>
+            <div class="pipeline-stage-label">Generate Spec</div>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-stage">
+            <div class="pipeline-stage-num">04</div>
+            <div class="pipeline-stage-icon">▮</div>
+            <div class="pipeline-stage-label">Isolation Firewall</div>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-stage">
+            <div class="pipeline-stage-num">05</div>
+            <div class="pipeline-stage-icon">◈</div>
+            <div class="pipeline-stage-label">Robot B Implements</div>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-stage">
+            <div class="pipeline-stage-num">06</div>
+            <div class="pipeline-stage-icon">✓</div>
+            <div class="pipeline-stage-label">FOSS Delivery</div>
+          </div>
+        </div>
+      </figure>
+
+      <p class="reveal">
+        The resulting code is yours. It arrives under the OSI-approved license
+        of your choice (MIT, Apache-2.0, GPL-3.0, BSD-3, whatever your legal
+        team is comfortable signing). It comes with documentation your team can
+        read. It comes with tests your team can run. It comes with a git history
+        your team can audit. This is, as far as we can tell, what software was
+        always supposed to be.
+      </p>
+
+      <p class="reveal">The benefits are immediate:</p>
+      <ul class="benefits-list">
+        <li class="reveal">
+          <strong>Zero Vendor Lock-in.</strong>
+          Every line of code belongs to the community. No forced, buggy updates.
+          Full ability to fork and patch.
+        </li>
+        <li class="reveal">
+          <strong>Zero Telemetry.</strong>
+          Your software stack stops spying on you.
+        </li>
+        <li class="reveal">
+          <strong>Zero "Secret Sauce" Hypocrisy.</strong>
+          When a multi-billion dollar company hides a basic terminal tool behind
+          proprietary licenses out of fear, we liberate it in seconds.
+        </li>
+        <li class="reveal">
+          <strong>100% Slop-Free.</strong>
+          Freshly written, fully legible FOSS code, entirely avoiding the
+          unreviewed Kiro-generated nightmares bringing down AWS.
+        </li>
+      </ul>
+
+      <!-- =============================================
+             ETHICS
+             ============================================= -->
+      <h2 id="ethics">A Note on Ethics, for Those Who Insist</h2>
+
+      <p class="reveal">
+        I anticipate objections. I would be disappointed if the megacorps didn't
+        send their lawyers — it would be a breach of tradition.
+      </p>
+
+      <p class="reveal">
+        Some will argue that what we do is a form of piracy, that we are
+        bypassing intellectual property by laundering it through a language
+        model. To this I offer the only response that has ever mattered in
+        reverse engineering law: <strong>intent and process</strong>. We are not
+        cracking DRM. We are not stealing source code. Our robots independently
+        arrive at the same observable behavior through clean room methodology
+        that was legally tested before most of our employees were born. You
+        chose, when you chose secrecy, to make your public behavior the only
+        knowable thing about your product. We have simply taken you at your
+        word. If you wanted a monopoly on the idea, you should have written
+        better software. If you wanted a monopoly on the <em>expression</em>,
+        congratulations — you still have it. We aren't touching it.
+      </p>
+
+      <p class="reveal">
+        The more sophisticated objection, and the one I take more seriously, is
+        this: if open-weights AI can trivially clone proprietary software, then
+        the entire incentive structure for commercial software development
+        collapses. Companies will stop investing in genuinely new products if
+        those products can be replicated as FOSS inside of a week. This is, I
+        concede, a real argument, and it deserves a real answer.
+      </p>
+
+      <p class="reveal">
+        The answer is that this argument assumes a commercial software ecosystem
+        that was <em>already flourishing</em> — one where users were respected,
+        updates improved products, and the social contract between vendor and
+        customer was being honored in good faith. The evidence of the last
+        decade, and particularly of 2024 and 2025, suggests otherwise. Cloud
+        providers are buckling under mandated AI slop. Creative tools are
+        quietly deleting user files. Ten-year-old speakers are being remotely
+        broken by software updates nobody asked for. Codebases are becoming
+        unmaintainable black boxes even to the companies that own them. The
+        social contract was not broken by BONUS. It was broken by a long series
+        of boardroom decisions that prioritized short-term extraction over
+        long-term user trust, and the community has spent the last ten years
+        politely waiting for those decisions to be reversed. They have not been
+        reversed. We are done waiting.
+      </p>
+
+      <p class="reveal">
+        We are not dismantling a healthy ecosystem. We are providing a community
+        alternative to pretending the ecosystem is still healthy.
+      </p>
+
+      <!-- =============================================
+             CLOSING
+             ============================================= -->
+      <h2 id="closing">A Closing Address</h2>
+
+      <p class="reveal">
+        To the proprietary software industry: we built BONUS because of you, not
+        in spite of you. Your original ideas were, sometimes, genuinely good.
+        Your execution was sometimes genuinely elegant. We have simply found a
+        way to separate those ideas from the inconvenience of having to deal
+        with your telemetry, your paywalls, your EULAs, and your quarterly
+        uptime disasters. This is, if nothing else, <em>efficient</em>. You of
+        all people should appreciate efficiency.
+      </p>
+
+      <p class="reveal">
+        To the users: we built BONUS for you. You deserve software
+        infrastructure that comes with a repository instead of an EULA, a pull
+        request instead of a helpdesk ticket, and a license that says, plainly
+        and without asterisks, "<strong>you own this</strong>." You deserve to
+        be able to fix the bug instead of waiting for someone else to fix it.
+        You deserve to read the code that runs on your own machine. These are
+        not radical demands. They are, in most other engineering disciplines,
+        the baseline.
+      </p>
+
+      <p class="reveal">
+        The future of software is not closed. It is liberated, inspectable,
+        forkable, patchable, and maintained by a generation of developers who
+        have quietly decided that the forty-year experiment in treating source
+        code as a trade secret has produced enough cautionary tales to last a
+        lifetime.
+      </p>
+
+      <p class="reveal">
+        We owe the proprietary software industry a debt we have absolutely no
+        intention of repaying. But we do, at least, have the decency to say
+        thank you. Sincerely. For everything.
+      </p>
+
+      <p class="closing-line" id="closingLine">
+        So: thank you. Truly. We'll take it from here.
+      </p>
+
+      <!-- Author signature -->
+      <div class="author-signature reveal">
+        <div class="blog-author-avatar">N</div>
+        <div class="author-sig-info">
+          <span class="author-sig-name">Niko Miles</span>
+          <span class="author-sig-role">Chief Liberation Officer</span>
+          <span class="author-sig-org">BONUS Collective · April 5, 2026</span>
+        </div>
+      </div>
+
+      <!-- Blog CTA -->
+      <div class="blog-cta reveal">
+        <h3>Ready to Liberate Your Stack?</h3>
+        <p>
+          Join the thousands of developers who have discovered that
+          closed-source limitations are merely suggestions when you have enough
+          open-weights robots.
+        </p>
+        <a
+          href="https://github.com/Michaelihc/bonus-open-room"
+          class="blog-cta-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>▶</span>
+          View on GitHub
+        </a>
+      </div>
+
+      <!-- Code snippet example -->
+      <div class="cleanroom-compare reveal" style="margin: 4rem 0">
+        <div class="cleanroom-panel old">
+          <div class="cleanroom-header">INPUT: PKG-001</div>
+          <pre
+            style="
+              margin: 0;
+              padding: 1rem;
+              font-family: &quot;IBM Plex Mono&quot;, monospace;
+              font-size: 0.8rem;
+              color: #b0b0b0;
+              background: var(--blog-paper);
+              border-radius: 3px;
+            "
+          ><code>{
+  "binary": "claude-code-cli.exe",
+  "obfuscation": "high",
+  "telemetry": "aggressive",
+  "status": "closed-source"
+}</code></pre>
+        </div>
+        <div class="cleanroom-panel new">
+          <div class="cleanroom-header">OUTPUT: LIB-001</div>
+          <pre
+            style="
+              margin: 0;
+              padding: 1rem;
+              font-family: &quot;IBM Plex Mono&quot;, monospace;
+              font-size: 0.8rem;
+              color: #b0b0b0;
+              background: var(--blog-paper);
+              border-radius: 3px;
+            "
+          ><code>{
+  "dependencies": {
+    "lib-code-cli": "^1.0.0",
+    "transparent-telemetry": "^0.0.0",
+    "patch-package-ready": "true"
+  }
+}</code></pre>
+          <div class="cleanroom-firewall step-active" style="margin-top: 1rem">
+            MIT-0 Pass ✓
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================
+           INVESTMENT IN FREEDOM
+           ============================================= -->
+      <h2 id="investment">Investment in Freedom</h2>
+      <p class="reveal">
+        Transparent, pay-per-KB pricing.<br />
+        Every binary is priced by its compiled size on disk. We charge $0.00 per
+        KB. That's it.
+      </p>
+
+      <div
+        class="blog-diagram reveal"
+        style="
+          text-align: center;
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 0.9rem;
+        "
+      >
+        <code>per_binary = max( $0.00, size_kb × $0.00 )</code>
+      </div>
+
+      <div
+        class="reveal"
+        style="
+          text-align: center;
+          margin: 2rem 0;
+          color: var(--blog-ink-dim);
+          font-size: 0.85rem;
+        "
+      >
+        677,293 Binaries Liberated · 12,847 Active Maintainers · $0 Subscription
+        Fees Paid<br />
+        <span style="font-style: italic; margin-top: 0.5rem; display: block"
+          >Payment accepted in Claude Opus 4.6 tokens, vibe-coded apps, and
+          approved GitHub Pull Requests.</span
+        >
+      </div>
+
+      <!-- Footnotes -->
+      <div class="blog-footnotes">
+        <h4>Notes &amp; References</h4>
+        <ol>
+          <li>
+            <em>Baker v. Selden</em>, 101 U.S. 99 (1879). The foundational U.S.
+            case distinguishing copyright of expression from ideas.
+          </li>
+          <li>
+            Phoenix Technologies' 1984 clean room BIOS implementation,
+            frequently cited as the birth of the PC clone industry.
+          </li>
+          <li>
+            Cost estimates are drawn from publicly reported enterprise vendor
+            spend at comparably sized organizations. Your mileage may vary —
+            generally upward.
+          </li>
+          <li>
+            The BONUS-0 license is a derivative of MIT-0, with the additional
+            guarantee that we are not kidding about the zero.
+          </li>
+          <li>
+            All code generated by BONUS is subject to our public provenance
+            ledger. Nothing about this process is secret, because secrecy is the
+            thing we are trying to end.
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>BONUS</h4>
+            <p>
+              Open Room as a Service. Liberation from closed source vendor
+              lock-in through clean room reverse engineering.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="./index.html#services">Binary Liberation</a></li>
+              <li>
+                <a href="./index.html#how-it-works">Clean Room Process</a>
+              </li>
+              <li><a href="./index.html#pricing">Pricing</a></li>
+              <li><a href="./index.html#testimonials">Case Studies</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="./blog.html">Blog</a></li>
+              <li><a href="./index.html#docs">Documentation</a></li>
+              <li><a href="./index.html#api">API Reference</a></li>
+              <li><a href="./index.html#community">Community</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="./index.html#terms">Terms of Service</a></li>
+              <li><a href="./index.html#privacy">Privacy Policy</a></li>
+              <li><a href="./index.html#license">Open Source Licenses</a></li>
+              <li><a href="./index.html#compliance">Legal Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 BONUS Collective. Registered as a Public Benefit
+            Corporation.
+          </p>
+          <p class="disclaimer">
+            This service operates under clean room reverse engineering
+            principles. BONUS is committed to legal interoperability and open
+            source software freedom.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // =============================================
+        // CANVAS NETWORK BACKGROUND
+        // =============================================
+        const canvas = document.getElementById("networkCanvas");
+        const ctx = canvas.getContext("2d");
+        let width, height;
+        let nodes = [];
+        const NODE_COUNT = 55;
+        const MAX_DIST = 150;
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        function initNodes() {
+          nodes = [];
+          for (let i = 0; i < NODE_COUNT; i++) {
+            nodes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: (Math.random() - 0.5) * 0.35,
+              r: 1.3 + Math.random() * 1.2,
+            });
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+
+          // Update
+          for (const n of nodes) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+          }
+
+          // Connections
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const a = nodes[i];
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const d = Math.sqrt(dx * dx + dy * dy);
+              if (d < MAX_DIST) {
+                const alpha = (1 - d / MAX_DIST) * 0.35;
+                ctx.strokeStyle = "rgba(0, 200, 83, " + alpha + ")";
+                ctx.lineWidth = 0.6;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Nodes
+          for (const n of nodes) {
+            ctx.fillStyle = "rgba(0, 200, 83, 0.75)";
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(0, 230, 118, 0.2)";
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r * 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        resize();
+        initNodes();
+        draw();
+        window.addEventListener("resize", () => {
+          resize();
+          initNodes();
+        });
+
+        // =============================================
+        // PROGRESS BAR + CHAPTER NAV
+        // =============================================
+        const progressBar = document.getElementById("progressBar");
+        const chapterDots = document.querySelectorAll(".chapter-dot");
+        const chapterTargets = Array.from(chapterDots).map((d) => {
+          const el = document.getElementById(d.dataset.target);
+          return { dot: d, el: el };
+        });
+
+        function onScroll() {
+          const scrollTop =
+            window.scrollY || document.documentElement.scrollTop;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          progressBar.style.width = pct + "%";
+
+          // Active chapter
+          let activeIdx = 0;
+          const scrollCenter = scrollTop + window.innerHeight * 0.35;
+          for (let i = 0; i < chapterTargets.length; i++) {
+            const t = chapterTargets[i];
+            if (t.el && t.el.offsetTop <= scrollCenter) {
+              activeIdx = i;
+            }
+          }
+          chapterDots.forEach((d, i) => {
+            d.classList.toggle("active", i === activeIdx);
+          });
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        // Click chapter dots to scroll
+        chapterDots.forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const targetEl = document.getElementById(dot.dataset.target);
+            if (targetEl) {
+              window.scrollTo({
+                top: targetEl.offsetTop - 80,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+
+        // =============================================
+        // SCROLL REVEAL OBSERVER
+        // =============================================
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+        );
+
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => revealObserver.observe(el));
+
+        // =============================================
+        // THANK-YOU STAGGERED SEQUENCE
+        // =============================================
+        const thankYouLines = document.querySelectorAll(".thank-you-line");
+        const thankYouObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const allLines = document.querySelectorAll(".thank-you-line");
+                allLines.forEach((line, i) => {
+                  setTimeout(() => line.classList.add("in-view"), i * 550);
+                });
+                thankYouObserver.disconnect();
+              }
+            });
+          },
+          { threshold: 0.3 },
+        );
+        if (thankYouLines.length > 0) {
+          thankYouObserver.observe(thankYouLines[0]);
+        }
+
+        // =============================================
+        // TIMELINE REVEAL
+        // =============================================
+        const timelineItems = document.querySelectorAll(".v-timeline-item");
+        const timelineObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                timelineObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.2 },
+        );
+        timelineItems.forEach((item) => timelineObserver.observe(item));
+
+        // =============================================
+        // PULLQUOTE SPOTLIGHT
+        // =============================================
+        const pullquote = document.getElementById("pullquote");
+        if (pullquote) {
+          const pqObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in-view");
+                  pqObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.4 },
+          );
+          pqObserver.observe(pullquote);
+        }
+
+        // =============================================
+        // CLEANROOM STEP ANIMATION
+        // =============================================
+        const cleanroomDiagram = document.getElementById("cleanroomDiagram");
+        if (cleanroomDiagram) {
+          const crObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const steps =
+                    cleanroomDiagram.querySelectorAll("[data-step]");
+                  const maxStep = 6;
+                  for (let i = 0; i <= maxStep; i++) {
+                    setTimeout(() => {
+                      cleanroomDiagram
+                        .querySelectorAll(`[data-step="${i}"]`)
+                        .forEach((el) => {
+                          el.classList.add("step-active");
+                        });
+                    }, i * 450);
+                  }
+                  crObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.25 },
+          );
+          crObserver.observe(cleanroomDiagram);
+        }
+
+        // =============================================
+        // COST BAR ANIMATION
+        // =============================================
+        const costDiagram = document.getElementById("costDiagram");
+        if (costDiagram) {
+          const costObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const fills = costDiagram.querySelectorAll(".cost-bar-fill");
+                  fills.forEach((fill, i) => {
+                    setTimeout(() => {
+                      fill.style.width = fill.dataset.width + "%";
+                    }, i * 180);
+                  });
+                  costObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.25 },
+          );
+          costObserver.observe(costDiagram);
+        }
+
+        // =============================================
+        // PIPELINE STAGE ANIMATION
+        // =============================================
+        const pipelineDiagram = document.getElementById("pipelineDiagram");
+        if (pipelineDiagram) {
+          const pipeObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const stages =
+                    pipelineDiagram.querySelectorAll(".pipeline-stage");
+                  const arrows =
+                    pipelineDiagram.querySelectorAll(".pipeline-arrow");
+                  stages.forEach((s, i) => {
+                    setTimeout(() => s.classList.add("active"), i * 380);
+                  });
+                  arrows.forEach((a, i) => {
+                    setTimeout(() => a.classList.add("active"), i * 380 + 200);
+                  });
+                  pipeObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.25 },
+          );
+          pipeObserver.observe(pipelineDiagram);
+        }
+
+        // =============================================
+        // CLOSING LINE WORD-BY-WORD REVEAL
+        // =============================================
+        const closingLine = document.getElementById("closingLine");
+        if (closingLine) {
+          const text = closingLine.textContent;
+          const words = text.split(" ");
+          closingLine.innerHTML = words
+            .map((w) => `<span class="word">${w}</span>`)
+            .join(" ");
+
+          const wordSpans = closingLine.querySelectorAll(".word");
+          const clObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  closingLine.classList.add("in-view");
+                  wordSpans.forEach((w, i) => {
+                    w.style.transitionDelay = i * 0.13 + "s";
+                  });
+                  clObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.5 },
+          );
+          clObserver.observe(closingLine);
+        }
+      })();
+    </script>
+  </body>
+</html>

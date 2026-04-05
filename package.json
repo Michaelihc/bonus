@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "eslint": "^10.2.0",
+    "eslint-plugin-html": "^8.1.4",
+    "jsdom": "^29.0.1",
+    "w3c-html-validator": "^2.2.0"
+  }
+}
